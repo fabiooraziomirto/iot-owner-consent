@@ -1,0 +1,324 @@
+accelerate==1.14.0
+aider-chat==0.86.2
+aiohappyeyeballs==2.6.1
+aiohttp==3.13.3
+aiosignal==1.4.0
+annotated-doc==0.0.4
+annotated-types==0.7.0
+ansible-compat==26.6.0
+ansible-core==2.17.14
+ansible-lint==26.6.0
+anyio==4.12.1
+archspec @ file:///croot/archspec_1697725767277/work
+asgiref==3.11.1
+asn1crypto==1.5.1
+asttokens @ file:///opt/conda/conda-bld/asttokens_1646925590279/work
+astunparse==1.6.3
+async-timeout==5.0.1
+attrs==25.4.0
+Authlib==1.9.1
+backoff==2.2.1
+beautifulsoup4==4.14.3
+bitarray==3.11.0
+black==26.3.0
+blake2b-py==0.4.0
+bleach==6.4.0
+boltons @ file:///croot/boltons_1677628692245/work
+bracex==3.0.1
+Brotli @ file:///tmp/abs_ecyw11_7ze/croots/recipe/brotli-split_1659616059936/work
+cached-property==1.5.2
+cbor2==6.1.4
+certifi==2026.1.4
+cffi==2.0.0
+cfgv==3.5.0
+chardet @ file:///home/builder/ci_310/chardet_1640804867535/work
+charset-normalizer==3.4.4
+ckzg==2.1.8
+click==8.4.2
+coincurve==21.0.0
+coloredlogs==15.0.1
+conda @ file:///croot/conda_1696257509808/work
+conda-build @ file:///croot/conda-build_1705600620173/work
+conda-content-trust @ file:///croot/conda-content-trust_1693490622020/work
+conda-libmamba-solver @ file:///croot/conda-libmamba-solver_1691418897561/work/src
+conda-package-handling @ file:///croot/conda-package-handling_1690999929514/work
+conda_index @ file:///croot/conda-index_1706633791028/work
+conda_package_streaming @ file:///croot/conda-package-streaming_1690987966409/work
+ConfigArgParse==1.7.1
+configparser==7.2.0
+contourpy==1.3.2
+coverage==6.5.0
+cryptography==50.0.2
+crytic-compile==0.4.2
+cycler==0.12.1
+cytoolz==1.1.0
+datasets==5.0.0
+decorator @ file:///opt/conda/conda-bld/decorator_1643638310831/work
+dictionaries==0.0.2
+diff-match-patch==20241021
+dill==0.4.1
+diskcache==5.6.3
+distlib==0.4.3
+distro==1.9.0
+dnspython==2.5.0
+et_xmlfile==2.0.0
+eth-account==0.14.0
+eth-bloom==1.0.4
+eth-hash==0.8.0
+eth-keyfile==0.10.0
+eth-keys==0.8.0
+eth-rlp==3.0.0
+eth-typing==6.0.0
+eth-utils==6.0.0
+eth_abi==6.0.0
+ethereum_input_decoder==0.2.2
+exceptiongroup @ file:///croot/exceptiongroup_1706031385326/work
+executing @ file:///opt/conda/conda-bld/executing_1646925071911/work
+expecttest==0.2.1
+faiss-cpu==1.13.2
+fastapi==0.128.8
+fastuuid==0.14.0
+filelock==3.32.6
+flake8==7.3.0
+fonttools==4.62.1
+frozenlist==1.8.0
+fsspec==2026.2.0
+gitdb==4.0.12
+GitPython==3.1.46
+gmpy2 @ file:///tmp/build/80754af9/gmpy2_1645455533097/work
+greenlet==3.5.3
+grep-ast==0.9.0
+h11==0.16.0
+hexbytes==2.0.0
+hf-xet==1.5.1
+httpcore==1.0.9
+httpx==0.28.1
+httpx-oauth==0.17.0
+huggingface_hub==1.22.0
+humanfriendly==10.0
+humanize==4.16.0
+hypothesis==6.97.3
+identify==2.6.19
+idna==3.11
+importlib_metadata==7.2.1
+importlib_resources==6.5.2
+iniconfig==2.3.0
+ipython @ file:///croot/ipython_1704833016303/work
+jedi @ file:///tmp/build/80754af9/jedi_1644315229345/work
+Jinja2==3.1.6
+jiter==0.13.0
+joblib==1.5.3
+joserfc==1.7.5
+json5==0.13.0
+jsonpatch @ file:///tmp/build/80754af9/jsonpatch_1615747632069/work
+jsonpointer==2.1
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+kaggle==1.7.4.5
+kagglehub==0.3.5
+kiwisolver==1.5.0
+libarchive-c @ file:///tmp/build/80754af9/python-libarchive-c_1617780486945/work
+libmambapy @ file:///croot/mamba-split_1698782620632/work/libmambapy
+librt==0.8.1
+litellm==1.81.10
+loguru==0.7.3
+lru-dict==1.4.1
+markdown-it-py==4.0.0
+MarkupSafe==2.0.1
+matplotlib==3.10.1
+matplotlib-inline @ file:///opt/conda/conda-bld/matplotlib-inline_1662014470464/work
+mccabe==0.7.0
+mdurl==0.1.2
+menuinst @ file:///croot/menuinst_1702390294373/work
+mixpanel==5.0.0
+mkl-fft @ file:///croot/mkl_fft_1695058164594/work
+mkl-random @ file:///croot/mkl_random_1695059800811/work
+mkl-service==2.4.0
+mock==5.2.0
+more-itertools @ file:///croot/more-itertools_1700662129964/work
+mpmath @ file:///croot/mpmath_1690848262763/work
+msgspec==0.22.0
+mslex==1.3.0
+multidict==6.7.1
+multiprocess==0.70.19
+mypy==1.20.0
+mypy_extensions==0.4.4
+mythril==0.24.8
+networkx==3.4.2
+nodeenv==1.10.0
+numpy==2.2.6
+nvidia-cublas-cu12==12.4.5.8
+nvidia-cuda-cupti-cu12==12.4.127
+nvidia-cuda-nvrtc-cu12==12.4.127
+nvidia-cuda-runtime-cu12==12.4.127
+nvidia-cudnn-cu12==9.1.0.70
+nvidia-cufft-cu12==11.2.1.3
+nvidia-curand-cu12==10.3.5.147
+nvidia-cusolver-cu12==11.6.1.9
+nvidia-cusparse-cu12==12.3.1.170
+nvidia-cusparselt-cu12==0.6.2
+nvidia-nccl-cu12==2.21.5
+nvidia-nvjitlink-cu12==12.4.127
+nvidia-nvtx-cu12==12.4.127
+oauthlib==4.0.0
+ollama==0.6.1
+openai==2.20.0
+opencv-python==4.13.0.92
+openpyxl==3.1.5
+optree==0.10.0
+orjson==3.11.7
+oslex==0.1.3
+packaging==26.0
+pandas==2.3.3
+parsimonious==0.10.0
+parso @ file:///opt/conda/conda-bld/parso_1641458642106/work
+pathspec==1.0.4
+peft==0.19.1
+persistent==6.8
+pexpect==4.9.0
+pillow==12.2.0
+pkginfo @ file:///croot/pkginfo_1679431160147/work
+platformdirs @ file:///croot/platformdirs_1692205439124/work
+pluggy==1.6.0
+posthog==7.8.6
+pre-commit==2.20.0
+prettytable==3.18.0
+prompt_toolkit==3.0.52
+propcache==0.4.1
+protobuf==7.35.1
+psutil==7.2.2
+psycopg==3.3.4
+psycopg-binary==3.3.4
+psycopg2-binary==2.9.12
+ptyprocess @ file:///tmp/build/80754af9/ptyprocess_1609355006118/work/dist/ptyprocess-0.7.0-py2.py3-none-any.whl
+pure-eval @ file:///opt/conda/conda-bld/pure_eval_1646925070566/work
+py-ecc==8.0.0
+py-evm==0.7.0a1
+py-flags==1.1.4
+py-solc==3.2.0
+py-solc-x==1.1.1
+pyarrow==23.0.1
+pycodestyle==2.14.0
+pycosat @ file:///croot/pycosat_1696536503704/work
+pycparser==3.0
+pycryptodome==3.23.0
+pydantic==2.12.5
+pydantic-settings==2.15.0
+pydantic_core==2.41.5
+pydub==0.25.1
+pyethash==0.1.27
+pyflakes==3.4.0
+Pygments==2.19.2
+pyjson5==2.0.1
+PyJWT==2.15.1
+pylev==1.4.0
+PyMuPDF==1.27.2.2
+pyOpenSSL @ file:///croot/pyopenssl_1690223430423/work
+pypandoc==1.16.2
+pyparsing==2.4.7
+pyperclip==1.11.0
+PySocks @ file:///home/builder/ci_310/pysocks_1640793678128/work
+pytest==9.0.2
+pytest-cov==5.0.0
+pytest-mock==3.15.1
+python-dateutil==2.9.0.post0
+python-discovery==1.6.0
+python-dotenv==1.2.2
+python-etcd==0.4.5
+python-slugify==8.0.4
+pytokens==0.4.1
+pytz==2026.5
+pyunormalize==17.0.0
+PyYAML==6.0.3
+referencing==0.37.0
+regex==2026.1.15
+requests==2.32.5
+requests-file==3.0.1
+requests-oauthlib==2.0.0
+resolvelib==1.0.1
+rich==14.3.2
+rlp==5.0.0
+rpds-py==0.30.0
+ruamel.yaml==0.19.1
+ruamel.yaml.clib==0.2.15
+safetensors==0.8.0
+scikit-learn==1.7.2
+scipy==1.15.3
+semantic-version==2.10.0
+shellingham==1.5.4
+shtab==1.8.0
+six==1.17.0
+slices-cli==2026.1.3
+slices-cli-ai==1.1.0
+slices-cli-bi==2.2.1
+slices-cli-core==1.2.6
+slices-clientlib-aiis==1.0.0
+slices-clientlib-bi==6.1.1
+slices-clientlib-core==5.6.0
+slither-analyzer==0.11.6
+smmap==5.0.2
+sniffio==1.3.1
+socksio==1.0.0
+solc-select==1.2.0
+sortedcontainers==2.4.0
+sounddevice==0.5.5
+soundfile==0.13.1
+soupsieve==2.8.3
+SQLAlchemy==2.0.51
+ssh-known-hosts-edit==0.2.0
+stack-data @ file:///opt/conda/conda-bld/stack_data_1646927590127/work
+starlette==0.52.1
+subprocess-tee==0.4.2
+sympy==1.13.1
+tenacity==9.1.4
+text-unidecode==1.3
+threadpoolctl==3.6.0
+tiktoken==0.12.0
+tldextract==5.3.1
+tokenizers==0.22.2
+toml==0.10.2
+tomli @ file:///opt/conda/conda-bld/tomli_1657175507142/work
+tomli_w==1.2.0
+tomlkit==0.15.2
+toolz @ file:///croot/toolz_1667464077321/work
+torch==2.6.0
+torchelastic==0.2.2
+torchvision==0.21.0
+tqdm==4.67.3
+traitlets @ file:///croot/traitlets_1671143879854/work
+transaction==5.1
+transformers==5.13.0
+tree-sitter==0.25.2
+tree-sitter-c-sharp==0.23.1
+tree-sitter-embedded-template==0.25.0
+tree-sitter-language-pack==0.13.0
+tree-sitter-yaml==0.7.2
+trie==2.2.0
+triton==3.2.0
+trl==1.13.0
+truststore @ file:///croot/truststore_1695244293384/work
+typer==0.27.3
+typer-slim==0.23.0
+types-dataclasses==0.6.6
+types-requests==2.33.0.20260906
+typing-inspection==0.4.2
+typing_extensions==4.15.0
+tzdata==2025.3
+urllib3==2.6.3
+uvicorn==0.51.0
+virtualenv==21.7.9
+watchfiles==1.1.1
+wcmatch==11.0
+wcwidth==0.6.0
+web3==7.16.0
+webencodings==0.5.1
+websockets==15.0.1
+xxhash==3.8.1
+yamllint==1.38.0
+yarl==1.22.0
+z3-solver==4.12.5.0
+zipp==3.23.0
+zope.deferredimport==6.1.1
+zope.interface==8.6
+zope.proxy==7.3
+zstandard @ file:///croot/zstandard_1677013143055/work

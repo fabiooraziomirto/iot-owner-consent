@@ -1,0 +1,20 @@
+ M campaigns/infra.py
+ M results/analysis-v6.log
+ M results/analysis-v6/fig-tradeoff.pdf
+ M results/analysis-v6/macros.tex
+ M results/analysis-v6/model/macros-model.tex
+ M results/analysis-v6/model_eval.log
+ M workspace/board_agent/agent.py
+ M workspace/board_agent/tests/test_agent.py
+ M workspace/chain/contracts/FederationConsent.sol
+ M workspace/gateway/app/dataplane_guard.py
+ M workspace/gateway/tests/test_dataplane_guard.py
+?? PATH_AUDIT_v8.md
+?? analysis/v8_analysis.py
+?? campaigns/board_parallel_v2.py
+?? campaigns/exposure_sublost.py
+?? campaigns/exposure_v8.py
+?? campaigns/pi/
+?? campaigns/placement_v8.py
+?? campaigns/run_v8_campaign.py
+?? freeze/20261205T1145Z-pi/

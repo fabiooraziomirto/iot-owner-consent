@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Trusted Stack Management (Allowlist)</h1>
+
+<p style="color: #666; font-size: 0.95rem;">
+    Configuration of the stacks authorized for on-chain auto-approval (default-deny).
+    Onboarding requests for devices matching the configured prefixes are approved automatically.
+</p>
+
+{% if error_message %}
+<div class="error">{{ error_message }}</div>
+{% endif %}
+
+<h2>Active Authorized Stacks</h2>
+<table>
+    <thead>
+        <tr>
+            <th style="width: 25%;">Stack ID</th>
+            <th style="width: 35%;">Description</th>
+            <th style="width: 25%;">Device ID Prefixes</th>
+            <th style="width: 15%; text-align: center;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for stack in stacks %}
+        <tr>
+            <td><strong>{{ stack.stackId }}</strong></td>
+            <td>{{ stack.description | default('-', true) }}</td>
+            <td>
+                {% for prefix in stack.deviceIdPrefixes %}
+                <span class="badge">{{ prefix }}</span>
+                {% endfor %}
+            </td>
+            <td style="text-align: center;">
+                <form action="/trust/delete/{{ stack.stackId }}" method="POST" style="margin: 0;" onsubmit="return confirm('Remove stack \'{{ stack.stackId }}\'?');">
+                    <button type="submit" class="btn-danger">Remove</button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="4" style="text-align: center; color: #888;">No trusted stack configured.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h2 style="margin-top: 2rem;">Add New Trusted Stack</h2>
+<form action="/trust" method="POST" style="background: #fafafa; padding: 1.25rem; border: 1px solid #e5e5e5; border-radius: 6px;">
+    <div class="form-group">
+        <label for="stack_id">Stack ID *</label>
+        <input type="text" id="stack_id" name="stack_id" value="{{ form_stack_id | default('') }}" placeholder="e.g. edge-cluster-01" required>
+    </div>
+    
+    <div class="form-group">
+        <label for="description">Description</label>
+        <input type="text" id="description" name="description" value="{{ form_description | default('') }}" placeholder="e.g. Secondary edge cluster worker nodes">
+    </div>
+
+    <div class="form-group">
+        <label for="prefixes">Device ID Prefixes (separated by comma or newline) *</label>
+        <input type="text" id="prefixes" name="prefixes" value="{{ form_prefixes | default('') }}" placeholder="e.g. edge-, rpi-" required>
+    </div>
+
+    <button type="submit">Add Stack</button>
+</form>
+{% endblock %}

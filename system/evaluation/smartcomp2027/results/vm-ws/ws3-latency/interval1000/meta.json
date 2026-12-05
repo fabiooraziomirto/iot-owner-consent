@@ -1,0 +1,18 @@
+{
+ "cfg": {
+  "cycles": 30,
+  "warmup": 5,
+  "mining": "interval",
+  "retrieval": false,
+  "out": "/home/ubuntu/smartcomp2027/results/ws3-latency/interval1000",
+  "seed": 20261115,
+  "block_ms": 1000
+ },
+ "topology": null,
+ "t_start_utc": 1795019176.1934216,
+ "loadavg_start": [
+  1.94091796875,
+  2.255859375,
+  3.02685546875
+ ]
+}

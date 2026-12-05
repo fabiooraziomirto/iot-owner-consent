@@ -1,0 +1,3 @@
+scenario,variant,esito_atteso,esito_osservato,dettaglio,timestamp_utc
+"02_renew_after_consent_revoked","via Gateway","rigetto applicativo (403)","pass","403 {""detail"":""Provider board consent toward consumer is inactive""}","2026-09-12T18:44:42Z"
+"02_renew_after_consent_revoked","bypass Gateway","rigetto on-chain (matchBoardConsent verificato anche dal contratto)","pass","{""outcome"":""rejected"",""reason"":""execution reverted: \""Provider board consent toward consumer is inactive\""""}","2026-09-12T18:44:42Z"

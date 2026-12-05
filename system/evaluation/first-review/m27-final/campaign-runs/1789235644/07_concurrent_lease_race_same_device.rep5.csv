@@ -1,0 +1,2 @@
+scenario,variant,esito_atteso,esito_osservato,dettaglio,timestamp_utc
+"07_concurrent_lease_race_same_device","-","solo una delle due richieste concorrenti vince, nessun doppio possesso","pass","winner=B B={""outcome"":""accepted"",""txHash"":""0xfc90b13019a798efc00e6f94e67f9b5b4eaaa6f8edeaec487c58572977f92893"",""blockNumber"":7839,""gasUsed"":""156885""} C={""outcome"":""rejected"",""reason"":""execution reverted: \""Provider relation toward consumer is inactive\""""}","2026-09-12T19:35:34Z"

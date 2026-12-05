@@ -1,0 +1,12 @@
+Sat Dec  5 09:35:45 UTC 2026
+temp=26.7'C
+throttled=0x0
+1.55 1.91 3.16 1/170 25450
+ondemand
+1000000
+USER     %CPU CMD
+root      9.0 sshd: me [priv]
+root      1.9 tailscaled
+message+  1.4 /usr/bin/dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation
+root      0.4 /lib/systemd/systemd-journald
+root      0.3 [ksoftirqd/0]

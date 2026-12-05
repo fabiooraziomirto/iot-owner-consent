@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Federation Status (Domain A / Domain B)</h1>
+
+<p style="color: #666; font-size: 0.95rem;">
+    Read-only view: local and cross-domain consent events, relayer status per channel,
+    current matching state. No action is available from this page.
+</p>
+
+<div id="federation-columns" style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
+    <section class="federation-domain" data-domain="domainA" style="flex: 1; min-width: 320px;">
+        <h2>{{ domainA.label }}</h2>
+        <div class="relayer-status"></div>
+        <h3>Matching state</h3>
+        <table class="match-table">
+            <thead>
+                <tr><th>Board</th><th>Stack</th><th>Remote domain</th><th>Outcome</th></tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+        <h3>Recent events</h3>
+        <table class="events-table">
+            <thead>
+                <tr><th>Block</th><th>Event</th><th>Detail</th></tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </section>
+    <section class="federation-domain" data-domain="domainB" style="flex: 1; min-width: 320px;">
+        <h2>{{ domainB.label }}</h2>
+        <div class="relayer-status"></div>
+        <h3>Matching state</h3>
+        <table class="match-table">
+            <thead>
+                <tr><th>Board</th><th>Stack</th><th>Remote domain</th><th>Outcome</th></tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+        <h3>Recent events</h3>
+        <table class="events-table">
+            <thead>
+                <tr><th>Block</th><th>Event</th><th>Detail</th></tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </section>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/federation.js"></script>
+{% endblock %}

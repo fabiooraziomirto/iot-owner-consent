@@ -1,0 +1,35 @@
+[Unit]
+Description=S4T owner-controlled board signing agent (systemd 232 variant)
+After=local-fs.target
+[Service]
+Type=simple
+User=s4t-agent
+Group=s4t-agent
+SupplementaryGroups=s4t-agent-clients
+UMask=0077
+RuntimeDirectory=s4t-board-agent
+RuntimeDirectoryMode=0755
+EnvironmentFile=/etc/s4t-board-agent/owner.env
+ExecStart=/opt/s4t-board-agent/venv/bin/python /opt/s4t-board-agent/agent.py --state /var/lib/s4t-board-agent --owner ${S4T_BOARD_OWNER} --socket /run/s4t-board-agent/agent.sock --socket-group s4t-agent-clients
+Restart=on-failure
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_UNIX
+PrivateNetwork=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ReadWritePaths=/var/lib/s4t-board-agent
+SystemCallArchitectures=native
+[Install]
+WantedBy=multi-user.target
+[Service]
+User=iotronic
+Group=iotronic
+SupplementaryGroups=s4t-agent-clients
+c80b633504b02d9516790731bacbef3868dd61637565359df6da57f2a0b72af9  /opt/s4t-board-agent/agent.py

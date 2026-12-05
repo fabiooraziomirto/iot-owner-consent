@@ -1,0 +1,64 @@
+services:
+  lr-demo-02:
+    image: docker.io/mdslab/lrod@sha256:ced3d53c277b0f71d7d26eb980b84f4cf40c8c4b9360aa4a7b2c41bbf1fc66e7
+    container_name: lightning-rod-demo-02
+    restart: unless-stopped
+    privileged: true
+    stdin_open: true
+    tty: true
+    entrypoint: /bin/sh
+    command: >-
+      -c "sed -i \"s|self\\.wstun_ip *= .*|self.wstun_ip = \\\"iotronic-wstun\\\"|\" /usr/local/lib/python3*/site-packages/iotronic_lightningrod/modules/service_manager.py && exec startLR"
+    volumes:
+      - lr_demo_02_var:/var/lib/iotronic
+      - lr_demo_02_le:/etc/letsencrypt
+      - lr_demo_02_nginx:/etc/nginx
+      - lr_demo_02_confs:/etc/iotronic
+      - lr_demo_02_home:/home/me
+    networks:
+      provider:
+        aliases: [lr-demo-02]
+      bridge: {}
+
+  lr-demo-03:
+    image: docker.io/mdslab/lrod@sha256:ced3d53c277b0f71d7d26eb980b84f4cf40c8c4b9360aa4a7b2c41bbf1fc66e7
+    container_name: lightning-rod-demo-03
+    restart: unless-stopped
+    privileged: true
+    stdin_open: true
+    tty: true
+    entrypoint: /bin/sh
+    command: >-
+      -c "sed -i \"s|self\\.wstun_ip *= .*|self.wstun_ip = \\\"iotronic-wstun\\\"|\" /usr/local/lib/python3*/site-packages/iotronic_lightningrod/modules/service_manager.py && exec startLR"
+    volumes:
+      - lr_demo_03_var:/var/lib/iotronic
+      - lr_demo_03_le:/etc/letsencrypt
+      - lr_demo_03_nginx:/etc/nginx
+      - lr_demo_03_confs:/etc/iotronic
+      - lr_demo_03_home:/home/me
+    networks:
+      provider:
+        aliases: [lr-demo-03]
+      bridge: {}
+
+networks:
+  # Domain A only.  The second network permits the board-local plugin to use
+  # Domain A's RPC; neither network reaches domain B or its Lightning-rod.
+  provider:
+    name: stack4things_dockercompose_deployment_s4t
+    external: true
+  bridge:
+    name: s4t-bridge-domain-a
+    external: true
+
+volumes:
+  lr_demo_02_var: {}
+  lr_demo_02_le: {}
+  lr_demo_02_nginx: {}
+  lr_demo_02_confs: {}
+  lr_demo_02_home: {}
+  lr_demo_03_var: {}
+  lr_demo_03_le: {}
+  lr_demo_03_nginx: {}
+  lr_demo_03_confs: {}
+  lr_demo_03_home: {}

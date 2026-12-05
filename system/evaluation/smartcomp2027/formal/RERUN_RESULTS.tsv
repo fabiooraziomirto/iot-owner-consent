@@ -1,0 +1,18 @@
+model	lemma	result	seconds
+onboarding_core	core_reachable	core_reachable (exists-trace): verified (5 steps)	1.0
+onboarding_core	no_double_import_same_digest	no_double_import_same_digest (all-traces): verified (140 steps)	2.0
+onboarding_core	every_highwater_update_is_strict	every_highwater_update_is_strict (all-traces): verified (5 steps)	1.0
+onboarding_core	highwater_predecessor_was_imported	highwater_predecessor_was_imported (all-traces): verified (20 steps)	1.0
+onboarding_core	accepted_sequences_strictly_increase	timeout_300s	300.3
+onboarding_core	cross_object_independence_exists	cross_object_independence_exists (exists-trace): verified (8 steps)	1.0
+onboarding	onboarding_reachable	onboarding_reachable (exists-trace): verified (8 steps)	15.0
+onboarding	onboarding_import_requires_board_signature	timeout_300s	301.0
+onboarding	onboarding_approval_requires_local_relation	onboarding_approval_requires_local_relation (all-traces): verified (3 steps)	1.2
+onboarding	no_double_import_same_sequence	timeout_300s	301.3
+onboarding	cross_stack_independence_exists	timeout_300s	300.8
+leasing	federated_lease_reachable	federated_lease_reachable (exists-trace): verified (15 steps)	55.8
+leasing	lease_verification_requires_consumer_signature	lease_verification_requires_consumer_signature (all-traces): verified (6 steps)	0.6
+leasing	lease_authorization_requires_verified_request	lease_authorization_requires_verified_request (all-traces): verified (3 steps)	0.5
+leasing	local_board_withdrawal_blocks_future_leases	timeout_300s	301.5
+leasing	local_relation_withdrawal_blocks_future_leases	timeout_300s	301.5
+done

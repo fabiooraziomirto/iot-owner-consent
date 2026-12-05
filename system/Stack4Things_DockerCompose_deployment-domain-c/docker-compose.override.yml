@@ -1,0 +1,122 @@
+version: "3.8"
+
+# M25 (Domain C): same pattern already used for Domain B in M16 -- fix of the lightning-rod image
+# placeholder, apt fix on the EOL debian:buster for ca_service, isolation so it can coexist
+# with the IoTronic instances of Domains A and B on the same machine. No original file is patched.
+# Networks (s4t) and volumes need no remap: Docker Compose prefixes them automatically with the
+# project name (derived from the directory), so they stay isolated as long as the three instances run
+# from different directories. Only `container_name` (literal, not prefixed by the project) and the
+# ports published on the host (literal, not parametrized in the original file) collide and must be
+# renamed/remapped here. Port offset +2000 relative to Domain A, consistent with the convention
+# +1000 already used by Domain B -- verified free against all active Docker containers and host
+# listeners before writing this file (explicit gate required for M25).
+# NOTE (already discovered in M16, reused here): Docker Compose merges lists (e.g. `ports`) between
+# base and override files by concatenation, not replacement -- a `ports:` here without
+# `!override` is added to the list of the original file instead of replacing it, causing double
+# binding and port collision with the other domains. The YAML tag `!override` (Compose
+# Specification) forces replacement instead of merge.
+services:
+  ca_service:
+    container_name: ca_service-domain-c
+    # See the Domain A override for the explanation (debian:buster EOL, apt 404 on
+    # deb.debian.org -> crossbar blocked forever waiting for the certificates).
+    command:
+      - |
+        echo "[INFO] Redirecting apt sources to archive.debian.org (buster is EOL on deb.debian.org)..."
+        sed -i 's|deb.debian.org/debian|archive.debian.org/debian|g; s|security.debian.org|archive.debian.org/debian-security|g' /etc/apt/sources.list &&
+        sed -i '/buster-updates/d' /etc/apt/sources.list &&
+        echo "Acquire::Check-Valid-Until \"false\";" > /etc/apt/apt.conf.d/99no-check-valid &&
+
+        echo "[INFO] Installing OpenSSL..."
+        apt-get update && apt-get install -y openssl &&
+
+        echo "[INFO] Generating the Root CA..."
+        mkdir -p /etc/ssl/iotronic &&
+        cd /etc/ssl/iotronic &&
+
+        openssl genrsa -out iotronic_CA.key 2048 &&
+        openssl req -x509 -new -nodes -key iotronic_CA.key -sha256 -days 18250 \
+          -subj "/C=IT/O=iotronic" -out iotronic_CA.pem &&
+
+        echo "[INFO] Generating the private key and certificate for Crossbar..."
+        openssl genrsa -out crossbar.key 2048 &&
+        openssl req -new -key crossbar.key -subj "/C=IT/O=iotronic/CN=crossbar" -out crossbar.csr &&
+        openssl x509 -req -in crossbar.csr -CA iotronic_CA.pem -CAkey iotronic_CA.key -CAcreateserial -out crossbar.pem -days 18250 -sha256 &&
+
+        echo "[INFO] Setting certificate permissions..."
+        chmod 644 iotronic_CA.key iotronic_CA.pem crossbar.key crossbar.pem
+        chmod 755 /etc/ssl/iotronic
+
+        echo "[INFO] Certificates generated successfully."
+        tail -f /dev/null
+
+  crossbar:
+    container_name: crossbar-domain-c
+    ports: !override
+      - "10181:8181"
+
+  iotronic-wstun:
+    container_name: iotronic-wstun-domain-c
+    # 10180: free, verified against 8180 (A) and 9180 (B) -- offset +2000 from Domain A.
+    ports: !override
+      - "10180:8080"
+
+  iotronic-db:
+    container_name: iotronic-db-domain-c
+    ports: !override
+      - "5306:3306"
+
+  rabbitmq:
+    container_name: rabbitmq-domain-c
+    ports: !override
+      - "7672:5672"
+      - "17672:15672"
+
+  keystone:
+    container_name: keystone-domain-c
+    networks:
+      - s4t
+      - iotronic-bridge
+    ports: !override
+      - "7000:5000"
+
+  iotronic-conductor:
+    container_name: iotronic-conductor-domain-c
+    networks:
+      - s4t
+      - iotronic-bridge
+    ports: !override
+      - "10812:8812"
+
+  iotronic-wagent:
+    container_name: iotronic-wagent-domain-c
+
+  iotronic-ui:
+    container_name: iotronic-ui-domain-c
+    build:
+      context: ../iotronic-s4t-ui
+      dockerfile: Dockerfile
+    image: s4t-iotronic-ui:local
+    environment:
+      S4T_GATEWAY_URL: http://gateway:8000
+    networks:
+      - s4t
+      - iotronic-bridge
+    ports: !override
+      - "2080:80"
+
+  lightning-rod:
+    image: docker.io/mdslab/lrod@sha256:ced3d53c277b0f71d7d26eb980b84f4cf40c8c4b9360aa4a7b2c41bbf1fc66e7
+    container_name: lightning-rod-domain-c
+    ports: !override
+      - "3474:1474"
+    networks:
+      # M25: see the comment in the Domain A override -- here the bridge network is that of
+      # Domain C, isolated from A and B.
+      - s4t
+      - iotronic-bridge
+
+networks:
+  iotronic-bridge:
+    name: s4t-bridge-domain-c
+    external: true

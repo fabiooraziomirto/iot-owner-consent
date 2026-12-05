@@ -1,0 +1,12 @@
+Sat Dec  5 09:48:14 UTC 2026
+temp=38.9'C
+throttled=0x0
+0.96 1.32 2.25 1/169 28065
+ondemand
+1500000
+USER     %CPU CMD
+root      5.0 sshd: me [priv]
+iotronic  3.9 /usr/bin/python3 /usr/local/bin/lightning-rod
+root      1.7 tailscaled
+message+  1.2 /usr/bin/dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation
+s4t-age+  1.0 /opt/s4t-board-agent/venv/bin/python /opt/s4t-board-agent/agent.py --state /var/lib/s4t-board-agent --owner 0xbb31c6d216899f65212EFD3fEaf3C32b260B9D83 --socket /run/s4t-board-agent/agent.sock --socket-group s4t-agent-clients

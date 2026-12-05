@@ -1,0 +1,183 @@
+{
+  "a": {
+    "aborted_pre_freeze": null,
+    "n": 30,
+    "n_pass": 30,
+    "n_terminal_error": 0,
+    "n_timeout": 0,
+    "variants": {
+      "null": {
+        "attempts_max": 3,
+        "attempts_median": 3.0,
+        "duration_ms_max": 3,
+        "duration_ms_median": 2.0,
+        "duration_ms_p95": 3.0,
+        "n_records": 30
+      }
+    },
+    "wall_s_max": 37,
+    "wall_s_median": 36.0,
+    "wall_s_p95": 36.0
+  },
+  "b": {
+    "aborted_pre_freeze": null,
+    "n": 30,
+    "n_pass": 30,
+    "n_terminal_error": 0,
+    "n_timeout": 0,
+    "variants": {
+      "null": {
+        "attempts_max": 2,
+        "attempts_median": 2.0,
+        "duration_ms_max": 3,
+        "duration_ms_median": 2.0,
+        "duration_ms_p95": 3.0,
+        "n_records": 30
+      }
+    },
+    "wall_s_max": 44,
+    "wall_s_median": 44.0,
+    "wall_s_p95": 44.0
+  },
+  "c": {
+    "aborted_pre_freeze": null,
+    "n": 30,
+    "n_pass": 30,
+    "n_terminal_error": 0,
+    "n_timeout": 0,
+    "variants": {
+      "null": {
+        "attempts_max": 2,
+        "attempts_median": 2.0,
+        "duration_ms_max": 12107,
+        "duration_ms_median": 11912.0,
+        "duration_ms_p95": 12072.15,
+        "n_records": 30
+      }
+    },
+    "wall_s_max": 39,
+    "wall_s_median": 38.0,
+    "wall_s_p95": 38.0
+  },
+  "d": {
+    "aborted_pre_freeze": null,
+    "n": 30,
+    "n_pass": 30,
+    "n_terminal_error": 0,
+    "n_timeout": 0,
+    "variants": {
+      "after-sign": {
+        "attempts_max": 2,
+        "attempts_median": 2.0,
+        "duration_ms_max": 10912,
+        "duration_ms_median": 10746.0,
+        "duration_ms_p95": 10848.3,
+        "n_records": 30
+      },
+      "after-submit": {
+        "attempts_max": 2,
+        "attempts_median": 2.0,
+        "duration_ms_max": 10909,
+        "duration_ms_median": 10772.0,
+        "duration_ms_p95": 10868.25,
+        "n_records": 30
+      }
+    },
+    "wall_s_max": 44,
+    "wall_s_median": 43.0,
+    "wall_s_p95": 44.0
+  },
+  "e": {
+    "aborted_pre_freeze": null,
+    "n": 30,
+    "n_pass": 30,
+    "n_terminal_error": 0,
+    "n_timeout": 0,
+    "variants": {
+      "attestor": {
+        "attempts_max": 2,
+        "attempts_median": 2.0,
+        "duration_ms_max": 16468,
+        "duration_ms_median": 16400.0,
+        "duration_ms_p95": 16451.0,
+        "n_records": 30
+      },
+      "dest-rpc": {
+        "attempts_max": 2,
+        "attempts_median": 2.0,
+        "duration_ms_max": 13487,
+        "duration_ms_median": 13430.0,
+        "duration_ms_p95": 13473.75,
+        "n_records": 30
+      }
+    },
+    "wall_s_max": 52,
+    "wall_s_median": 51.0,
+    "wall_s_p95": 52.0
+  },
+  "f": {
+    "aborted_pre_freeze": null,
+    "n": 30,
+    "n_pass": 30,
+    "n_terminal_error": 0,
+    "n_timeout": 0,
+    "variants": {
+      "null": {
+        "attempts_max": 4,
+        "attempts_median": 4.0,
+        "duration_ms_max": 0,
+        "duration_ms_median": 0.0,
+        "duration_ms_p95": 0.0,
+        "n_records": 30
+      }
+    },
+    "wall_s_max": 25,
+    "wall_s_median": 17.0,
+    "wall_s_p95": 20.549999999999997
+  },
+  "g": {
+    "aborted_pre_freeze": {
+      "n": 7,
+      "n_pass": 2,
+      "n_timeout": 5,
+      "note": "pre-freeze diagnostic attempt at scenario_timeout=180s, superseded by scenario_timeout=300s before the frozen 30-rep run (see run-campaign.sh 2026-09-13 comment)"
+    },
+    "n": 30,
+    "n_pass": 30,
+    "n_terminal_error": 0,
+    "n_timeout": 0,
+    "variants": {
+      "null": {
+        "attempts_max": 2,
+        "attempts_median": 2.0,
+        "duration_ms_max": 23603,
+        "duration_ms_median": 23387.0,
+        "duration_ms_p95": 23545.2,
+        "n_records": 30
+      }
+    },
+    "wall_s_max": 41,
+    "wall_s_median": 40.0,
+    "wall_s_p95": 41.0
+  },
+  "h": {
+    "aborted_pre_freeze": null,
+    "n": 30,
+    "n_pass": 30,
+    "n_terminal_error": 0,
+    "n_timeout": 0,
+    "variants": {
+      "null": {
+        "attempts_max": 1,
+        "attempts_median": 1.0,
+        "duration_ms_max": 1277,
+        "duration_ms_median": 1138.5,
+        "duration_ms_p95": 1225.1999999999998,
+        "n_records": 30
+      }
+    },
+    "wall_s_max": 14,
+    "wall_s_median": 13.0,
+    "wall_s_p95": 14.0
+  }
+}

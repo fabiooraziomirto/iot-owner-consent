@@ -1,0 +1,82 @@
+ M CLAUDE.md
+ M chain/contracts/S4TBootstrapRegistry.sol
+ M chain/hardhat.config.ts
+ M chain/scripts/paired-gas-benchmark.ts
+ M deploy/domain-a/state/config/federated-leasing-policy.json
+ M deploy/domain-b/state/config/federated-leasing-policy.json
+ M deploy/domain-b/state/deployments/federation-consent-localhost.json
+ M deploy/domain-b/state/deployments/leasing-localhost.json
+ M deploy/domain-b/state/deployments/localhost.json
+ M deploy/domain-b/state/deployments/s4t-bootstrap-registry-localhost.json
+ M deploy/domain-c/state/config/federated-leasing-policy.json
+ M deploy/render-domain.sh
+ M evaluation/extended/run-remaining-sequential.sh
+ M evaluation/m17/common.sh
+ M evaluation/m17/lib/fund_and_declare.js
+ M evaluation/m17/results.csv
+ M evaluation/m17/scenarios/05_relayer_offline.sh
+ M evaluation/m17/scenarios/06_revoke_after_declare_e2e.sh
+ M evaluation/m17/scenarios/08_message_replay_dedup.sh
+ M evaluation/m21/common.sh
+ M evaluation/m21/lib/declare_board_consent.js
+ M evaluation/m21/results.csv
+ M evaluation/m21/scenarios/01_board_level_revoke.sh
+ M evaluation/m21/scenarios/02_domain_level_revoke.sh
+ M evaluation/m21/scenarios/03_relayer_offline.sh
+ M evaluation/m22/common.sh
+ M evaluation/m22/results.csv
+ M evaluation/m22/scenarios/02_event_driven_overhead.sh
+ M evaluation/m22/summary_table.md
+ M evaluation/m23/common.sh
+ M evaluation/m23/scenarios/01_gas_per_lease_current_vs_reactive.sh
+ M evaluation/m23/scenarios/02_staleness_window_comparison.sh
+ M evaluation/m23/scenarios/03_real_iotronic_board_reactive_check.sh
+ M evaluation/m27/e2e/results.csv
+ M evaluation/m34_cross_domain_retrieve/common.sh
+ M evaluation/m34_cross_domain_retrieve/results.csv
+ M evaluation/m38-real-relayer-backlog/README.md
+ M evaluation/paired-gas-benchmark/paired-gas-benchmark.ts
+ M gateway/app/main.py
+ M relayer/app/chain_relayer.py
+ M s4t-plugin/federation_consent_manifest/plugin.py
+?? chain/scripts/testnet-gas-benchmark.ts
+?? deploy/TESTBED-5-6-DOMAINS.md
+?? deploy/bootstrap-star-topology.sh
+?? deploy/domain-a/state/config/federated-leasing-policy.json.bak-preredeploy-20260913T110758Z
+?? deploy/domain-b/state/deployments/federation-consent-localhost.json.bak-preredeploy-20260913T110758Z
+?? deploy/domain-b/state/deployments/leasing-localhost.json.bak-preredeploy-20260913T110758Z
+?? deploy/domain-b/state/deployments/localhost.json.bak-preredeploy-20260913T110758Z
+?? deploy/domain-b/state/deployments/s4t-bootstrap-registry-localhost.json.bak-preredeploy-20260913T110758Z
+?? deploy/domain-c/state/config/federated-leasing-policy.json.bak-preredeploy-20260913T110758Z
+?? deploy/domain-d/
+?? deploy/domain-e/
+?? deploy/domain-f/
+?? deploy/lib/render_domain.sh
+?? deploy/preflight-5-6-domains.sh
+?? deploy/render-extra-domains.sh
+?? evaluation/cost-analysis/
+?? evaluation/curated-successful-20260913/
+?? evaluation/extended/20260912T150257Z/
+?? evaluation/extended/20260912T151705Z/
+?? evaluation/extended/20260912T175211Z/
+?? evaluation/extended/20260913T111849Z/
+?? evaluation/extended/20260913T112457Z/
+?? evaluation/extended/20260913T114731Z/
+?? evaluation/extended/20260913T120259Z/
+?? evaluation/extended/20260913T122559Z/
+?? evaluation/extended/20260913T134437Z/
+?? evaluation/extended/20260913T135809Z-m23-smoke/
+?? evaluation/extended/20260913T135831Z-m23-smoke/
+?? evaluation/extended/20260913T140050Z-m23-debug-setsid/
+?? evaluation/extended/20260913T140215Z-m23-rerun-fixed/
+?? evaluation/extended/20260913T140441Z-targeted-smoke/
+?? evaluation/extended/20260913T140636Z-full-rerun-fixed/
+?? evaluation/extended/20260913T174843Z-m21-01-smoke/
+?? evaluation/extended/20260913T174852Z-m21-01-smoke-fixed/
+?? evaluation/extended/20260913T174914Z-m21-01-rerun-fixed/
+?? evaluation/latency-baseline-vs-federated/
+?? evaluation/m38-real-relayer-backlog/results/records/M38-C-20261115T165320Z-2378940-rep1.json
+?? evaluation/m39-six-domains/
+?? evaluation/smartcomp2027/
+?? evaluation/testnet-gas-benchmark/
+?? formal/

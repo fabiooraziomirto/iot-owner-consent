@@ -1,0 +1,110 @@
+version: "3.8"
+
+# M16 (Domain A): fix for the broken lightning-rod image placeholder
+# (docker.io/mdslab/lrod:compose@sha256:<resolved-image-digest> is not a valid digest, it is a
+# literal placeholder never resolved in the upstream repo). Pattern already documented in M9.1/M9.2:
+# no original file patched, override only.
+#
+# Pre-M17: pin to the real digest (not the moving ":compose" tag) for bit-for-bit reproducibility
+# of the experiment -- digest independently verified as pullable and already in use in this session's
+# development infrastructure (`docker inspect docker.io/mdslab/lrod:compose` ->
+# RepoDigests, confirmed identical to the digest reported by `docker pull` the first time the
+# image was downloaded in M16).
+#
+# Real limitation discovered in M16 (not foreseeable from a static reading of the two
+# docker-compose.yml files alone, only from the attempt to start them together): `iotronic-wstun` by
+# default publishes host port 8080/tcp, which collides with `ui` of Domain A trust-hpc (deploy/domain-a,
+# UI_PORT=8080 by default, unchanged since before M14 so as not to break existing workflows). The two
+# ports had never been compared before because the IoTronic stack and the Base Stack
+# never ran together on the same machine until this M16 bridging network
+# (s4t-bridge-domain-a). Fix: remap only the host port of wstun (8080 -> 8180); no other
+# Domain A service collides (manually verified against ports 8545/8000/8080/8025/1025
+# of deploy/domain-a/.env).
+services:
+  iotronic-ui:
+    build:
+      context: ../iotronic-s4t-ui
+      dockerfile: Dockerfile
+    image: s4t-iotronic-ui:local
+    environment:
+      S4T_GATEWAY_URL: http://gateway:8000
+      # Development-only service credential used server-side to enrich the
+      # normal Horizon/Keystone inventory with authoritative S4T state.  It is
+      # never returned to the browser.  Production deployments must inject a
+      # dedicated secret through their secret manager instead.
+      S4T_GATEWAY_USERNAME: admin
+      S4T_GATEWAY_PASSWORD: adminpassword
+    networks:
+      - s4t
+      - iotronic-bridge
+
+  # Gateway discovery needs the conductor's v1 API and Keystone on the same
+  # per-domain bridge as the S4T Gateway; Lightning-rod is already there.
+  keystone:
+    networks:
+      - s4t
+      - iotronic-bridge
+  iotronic-conductor:
+    networks:
+      - s4t
+      - iotronic-bridge
+
+  ca_service:
+    # Real limitation discovered in M16: the upstream image is `debian:buster`, EOL -- the standard APT
+    # mirrors (deb.debian.org) answer 404 (moved to archive.debian.org), so
+    # `apt-get install openssl` failed silently (the original command chains with `&&`,
+    # so the whole chain stopped at apt-get, never reaching the subsequent `openssl`/`chmod` steps that
+    # generate the certificates). Crossbar therefore stayed blocked forever in "Attesa dei
+    # certificati...", preventing any board from connecting via WAMP -- a silent
+    # infrastructure failure comparable in severity to the lightning-rod crashes of M9.1-M9.2, but here
+    # upstream of network bridging: no board could ever have registered, regardless
+    # of the M16 plugin. Fix: same command as the original file, with only the additional apt lines to
+    # repoint to archive.debian.org before apt-get update. No original file patched.
+    command:
+      - |
+        echo "[INFO] Redirect apt sources to archive.debian.org (buster is EOL on deb.debian.org)..."
+        sed -i 's|deb.debian.org/debian|archive.debian.org/debian|g; s|security.debian.org|archive.debian.org/debian-security|g' /etc/apt/sources.list &&
+        sed -i '/buster-updates/d' /etc/apt/sources.list &&
+        echo "Acquire::Check-Valid-Until \"false\";" > /etc/apt/apt.conf.d/99no-check-valid &&
+
+        echo "[INFO] Installing OpenSSL..."
+        apt-get update && apt-get install -y openssl &&
+
+        echo "[INFO] Generating the Root CA..."
+        mkdir -p /etc/ssl/iotronic &&
+        cd /etc/ssl/iotronic &&
+
+        openssl genrsa -out iotronic_CA.key 2048 &&
+        openssl req -x509 -new -nodes -key iotronic_CA.key -sha256 -days 18250 \
+          -subj "/C=IT/O=iotronic" -out iotronic_CA.pem &&
+
+        echo "[INFO] Generating the private key and certificate for Crossbar..."
+        openssl genrsa -out crossbar.key 2048 &&
+        openssl req -new -key crossbar.key -subj "/C=IT/O=iotronic/CN=crossbar" -out crossbar.csr &&
+        openssl x509 -req -in crossbar.csr -CA iotronic_CA.pem -CAkey iotronic_CA.key -CAcreateserial -out crossbar.pem -days 18250 -sha256 &&
+
+        echo "[INFO] Setting certificate permissions..."
+        chmod 644 iotronic_CA.key iotronic_CA.pem crossbar.key crossbar.pem
+        chmod 755 /etc/ssl/iotronic
+
+        echo "[INFO] Certificates generated successfully."
+        tail -f /dev/null
+
+  iotronic-wstun:
+    ports: !override
+      - "8180:8080"
+
+  lightning-rod:
+    image: docker.io/mdslab/lrod@sha256:ced3d53c277b0f71d7d26eb980b84f4cf40c8c4b9360aa4a7b2c41bbf1fc66e7
+    networks:
+      # M16: second network (besides "s4t", whose name is managed by this stack's Compose project),
+      # external and shared only with hardhat-node of Domain A (never with Domain B) -- created by
+      # deploy/render-domain.sh. Lets the plugin on the board reach the RPC of its own
+      # domain to submit declareBoardConsent/revokeBoardConsent with its own key.
+      - s4t
+      - iotronic-bridge
+
+networks:
+  iotronic-bridge:
+    name: s4t-bridge-domain-a
+    external: true

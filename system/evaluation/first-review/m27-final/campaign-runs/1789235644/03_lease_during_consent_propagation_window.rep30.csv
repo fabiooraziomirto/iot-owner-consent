@@ -1,0 +1,3 @@
+scenario,variant,esito_atteso,esito_osservato,dettaglio,timestamp_utc
+"03_lease_during_consent_propagation_window","prima del relay","rigetto (Federation consent not matched)","pass","requestId=115 device=device-a-lease-s3-1789240177330477898","2026-09-12T19:10:01Z"
+"03_lease_during_consent_propagation_window","dopo il relay","successo","pass","finestra_s=13.844","2026-09-12T19:10:01Z"

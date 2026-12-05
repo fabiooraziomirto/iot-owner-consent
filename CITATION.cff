@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this artifact, please cite the paper."
+title: "Owner Consent for Shared IoT Devices: Provider-Local or Replicated Enforcement? (artifact)"
+authors:
+  - name: "TODO-AUTHOR-NAMES"
+repository-code: "TODO-REPOSITORY-URL"
+license: "TODO-LICENSE"
+preferred-citation:
+  type: conference-paper
+  title: "Owner Consent for Shared IoT Devices: Provider-Local or Replicated Enforcement?"
+  authors:
+    - name: "TODO-AUTHOR-NAMES"
+  conference:
+    name: "IEEE International Conference on Smart Computing (SMARTCOMP 2027)"
+  year: 2027

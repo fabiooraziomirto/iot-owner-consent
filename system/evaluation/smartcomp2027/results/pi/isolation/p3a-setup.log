@@ -1,0 +1,11 @@
+# P3(a) probe v2 2026-12-05T09:44:36Z LR=root, agent installed
+## plugin-remove rasp isolation_probe
+Removed plugin isolation_probe from board rasp
+## plugin-delete isolation_probe
+Deleted plugin isolation_probe
+## plugin-create
+| callable   | True                                                                     |
+| name       | isolation_probe                                                          |
+| uuid       | fbd78766-d8bc-447e-9398-4ecec4b33f92                                     |
+## plugin-inject
+Injected plugin isolation_probe from board rasp

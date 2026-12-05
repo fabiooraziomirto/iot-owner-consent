@@ -1,0 +1,11 @@
+{
+  "trustedStacks": [
+    {
+      "stackId": "demo-device-fleet-a",
+      "description": "Demo devices onboarded automatically at startup of the Base Stack (chain/scripts/auto-onboard-demo-devices.ts). They cover both the static bootstrap onboarding and any new devices registered at runtime with the same naming scheme.",
+      "deviceIdPrefixes": [
+        "device-a-"
+      ]
+    }
+  ]
+}

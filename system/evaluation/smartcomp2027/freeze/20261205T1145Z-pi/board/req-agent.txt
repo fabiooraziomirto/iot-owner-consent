@@ -1,0 +1,13 @@
+eth-account==0.14.0
+eth-keys==0.8.0
+eth-abi==6.0.0
+eth-utils==6.0.0
+eth-typing==6.0.0
+eth-hash==0.8.0
+eth-rlp==3.0.0
+rlp==5.0.0
+hexbytes==2.0.0
+coincurve==21.0.0
+ckzg==2.1.8
+pycryptodome==3.23.0
+pydantic==2.12.5

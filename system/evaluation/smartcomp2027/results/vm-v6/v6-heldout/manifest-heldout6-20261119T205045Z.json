@@ -1,0 +1,279 @@
+{
+ "kind": "heldout6",
+ "harness": "revocation_v3.py (harness_version 3)",
+ "reps": 20,
+ "parallel": 4,
+ "order_seed": 20261120,
+ "rep_seed": "20261119 + rep (revocation_v3.py default)",
+ "grid": [
+  {
+   "O": 10,
+   "B": 25,
+   "R": 1,
+   "K": 4,
+   "mining": "interval",
+   "block_ms": 5000,
+   "relay": "seq"
+  },
+  {
+   "O": 10,
+   "B": 25,
+   "R": 10,
+   "K": 24,
+   "mining": "interval",
+   "block_ms": 5000,
+   "relay": "seq"
+  },
+  {
+   "O": 10,
+   "B": 25,
+   "R": 1,
+   "K": 4,
+   "mining": "interval",
+   "block_ms": 5000,
+   "relay": "pipe"
+  },
+  {
+   "O": 10,
+   "B": 25,
+   "R": 10,
+   "K": 24,
+   "mining": "interval",
+   "block_ms": 5000,
+   "relay": "pipe"
+  },
+  {
+   "O": 15,
+   "B": 25,
+   "R": 1,
+   "K": 4,
+   "mining": "interval",
+   "block_ms": 5000,
+   "relay": "seq"
+  },
+  {
+   "O": 15,
+   "B": 25,
+   "R": 10,
+   "K": 24,
+   "mining": "interval",
+   "block_ms": 5000,
+   "relay": "seq"
+  },
+  {
+   "O": 15,
+   "B": 25,
+   "R": 1,
+   "K": 4,
+   "mining": "interval",
+   "block_ms": 5000,
+   "relay": "pipe"
+  },
+  {
+   "O": 15,
+   "B": 25,
+   "R": 10,
+   "K": 24,
+   "mining": "interval",
+   "block_ms": 5000,
+   "relay": "pipe"
+  },
+  {
+   "O": 10,
+   "B": 50,
+   "R": 1,
+   "K": 4,
+   "mining": "interval",
+   "block_ms": 8000,
+   "relay": "seq"
+  },
+  {
+   "O": 10,
+   "B": 50,
+   "R": 10,
+   "K": 24,
+   "mining": "interval",
+   "block_ms": 8000,
+   "relay": "seq"
+  },
+  {
+   "O": 10,
+   "B": 50,
+   "R": 1,
+   "K": 4,
+   "mining": "interval",
+   "block_ms": 8000,
+   "relay": "pipe"
+  },
+  {
+   "O": 10,
+   "B": 50,
+   "R": 10,
+   "K": 24,
+   "mining": "interval",
+   "block_ms": 8000,
+   "relay": "pipe"
+  },
+  {
+   "O": 15,
+   "B": 25,
+   "R": 1,
+   "K": 4,
+   "mining": "interval",
+   "block_ms": 8000,
+   "relay": "seq"
+  },
+  {
+   "O": 15,
+   "B": 25,
+   "R": 10,
+   "K": 24,
+   "mining": "interval",
+   "block_ms": 8000,
+   "relay": "seq"
+  },
+  {
+   "O": 15,
+   "B": 25,
+   "R": 1,
+   "K": 4,
+   "mining": "interval",
+   "block_ms": 8000,
+   "relay": "pipe"
+  },
+  {
+   "O": 15,
+   "B": 25,
+   "R": 10,
+   "K": 24,
+   "mining": "interval",
+   "block_ms": 8000,
+   "relay": "pipe"
+  }
+ ],
+ "params": {
+  "O10_B25_R1_K4_interval5000": {
+   "cap": 565.0,
+   "pre": 10.0,
+   "workers": 94,
+   "timeout": 2375
+  },
+  "O10_B25_R10_K24_interval5000": {
+   "cap": 865.0,
+   "pre": 10.0,
+   "workers": 364,
+   "timeout": 2675
+  },
+  "O10_B25_R1_K4_interval5000_pipe": {
+   "cap": 240.0,
+   "pre": 10.0,
+   "workers": 94,
+   "timeout": 2050
+  },
+  "O10_B25_R10_K24_interval5000_pipe": {
+   "cap": 240.0,
+   "pre": 10.0,
+   "workers": 364,
+   "timeout": 2050
+  },
+  "O15_B25_R1_K4_interval5000": {
+   "cap": 570.0,
+   "pre": 10.0,
+   "workers": 94,
+   "timeout": 2385
+  },
+  "O15_B25_R10_K24_interval5000": {
+   "cap": 870.0,
+   "pre": 10.0,
+   "workers": 364,
+   "timeout": 2685
+  },
+  "O15_B25_R1_K4_interval5000_pipe": {
+   "cap": 240.0,
+   "pre": 10.0,
+   "workers": 94,
+   "timeout": 2055
+  },
+  "O15_B25_R10_K24_interval5000_pipe": {
+   "cap": 240.0,
+   "pre": 10.0,
+   "workers": 364,
+   "timeout": 2055
+  },
+  "O10_B50_R1_K4_interval8000": {
+   "cap": 1426.0,
+   "pre": 16.0,
+   "workers": 112,
+   "timeout": 3236
+  },
+  "O10_B50_R10_K24_interval8000": {
+   "cap": 1906.0,
+   "pre": 16.0,
+   "workers": 544,
+   "timeout": 3716
+  },
+  "O10_B50_R1_K4_interval8000_pipe": {
+   "cap": 240.0,
+   "pre": 16.0,
+   "workers": 112,
+   "timeout": 2050
+  },
+  "O10_B50_R10_K24_interval8000_pipe": {
+   "cap": 240.0,
+   "pre": 16.0,
+   "workers": 544,
+   "timeout": 2050
+  },
+  "O15_B25_R1_K4_interval8000": {
+   "cap": 831.0,
+   "pre": 16.0,
+   "workers": 112,
+   "timeout": 2646
+  },
+  "O15_B25_R10_K24_interval8000": {
+   "cap": 1311.0,
+   "pre": 16.0,
+   "workers": 544,
+   "timeout": 3126
+  },
+  "O15_B25_R1_K4_interval8000_pipe": {
+   "cap": 240.0,
+   "pre": 16.0,
+   "workers": 112,
+   "timeout": 2055
+  },
+  "O15_B25_R10_K24_interval8000_pipe": {
+   "cap": 240.0,
+   "pre": 16.0,
+   "workers": 544,
+   "timeout": 2055
+  }
+ },
+ "code_sha256": {
+  "revocation_v3.py": "c0a550bd08ccd45f417cbb72a5c1470708d16c4a1a4c544fc08f21d63f673158",
+  "revocation.py": "fecd75d3ab0e13babe3b175cde5d147a5d699a2df6a445ff599a298e42124d4c",
+  "grant_relay.py": "2b9aedb24336917b7e40980e8216766b6caaf726a2688207d4391c0911850781",
+  "infra.py": "73789e7ff9a66b8679e1eabd13febdd79cca90e9201a646205ee551805333598",
+  "run_review2_campaign.py": "982198ec1fab0caa424a1848a4e84732301d67753fb7b7004a549d5ac10299d5"
+ },
+ "driver_seed": 20261120,
+ "harness_version": 4,
+ "only_relay": "pipe",
+ "commit": "a5bdad885de5fb50d40556ab17465ff4ec697444",
+ "host": "ubuntu",
+ "platform": "Linux-6.8.0-52-generic-x86_64-with-glibc2.39",
+ "python": "3.12.3",
+ "cpus": 32,
+ "started_utc": "20261119T205045Z",
+ "loadavg_start": [
+  0.591796875,
+  1.6455078125,
+  2.95361328125
+ ],
+ "predictions": {
+  "path": "results/v6-heldout/predictions_heldout_v6.csv",
+  "sha256": "63d94f177b3322f73ea8ae9dc04748812f269068dee661025be64d9f8a64c2a1",
+  "commit_declared": "see env_commit",
+  "env_commit": "unknown"
+ }
+}

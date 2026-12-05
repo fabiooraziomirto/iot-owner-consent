@@ -1,0 +1,2 @@
+scenario,variant,esito_atteso,esito_osservato,dettaglio,timestamp_utc
+"05_lease_ttl_cap_exceeded","-","rigetto on-chain (maxLeaseTtlSeconds=30gg)","pass","{""outcome"":""rejected"",""reason"":""execution reverted: \""TTL exceeds protocol cap\""""}","2026-09-12T19:25:25Z"

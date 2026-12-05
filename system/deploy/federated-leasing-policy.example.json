@@ -1,0 +1,13 @@
+{
+  "providers": [{
+    "domainId": "0xProviderDomainAdmin", "url": "http://gateway-provider:8000",
+    "policyHash": "0xREPLACE_WITH_ACTIVE_32_BYTE_HASH", "policyVersion": 1,
+    "leasingRegistryAddress": "0xProviderLeasingRegistry"
+  }],
+  "consumers": [{
+    "domainId": "0xConsumerDomainAdmin", "rpcUrl": "http://hardhat-node-consumer:8545",
+    "onboardingAddress": "0xConsumerOnboardingTrust",
+    "onboardingAbiPath": "/app/artifacts/contracts/OnboardingTrust.sol/OnboardingTrust.json",
+    "policyHash": "0xREPLACE_WITH_ACTIVE_32_BYTE_HASH", "policyVersion": 1, "maxTtlSeconds": 3600
+  }]
+}

@@ -1,0 +1,12 @@
+# Audit: protocol path vs path called by the harness (v7 and earlier)
+
+| Step | Protocol (paper, Sec. III) | `placement_cost.py` "replicated" arm (v7 and earlier) | `placement_v8.py` arm `auth` |
+|---|---|---|---|
+| Source publication | `FederationConsent.declare/revokeBoardConsent(destDomain, stack)` sent by the board on its home chain: **one board transaction per destination domain** | board signs one `LeaseConsentGrant` per provider offline; the home domain publishes with `ConsentPublisher.publish` (board txs = 0) | the board's own transaction per destination domain on the home chain (N_p txs, 1 endpoint, 1 funded account) |
+| Attestation | relayer asks the attestor (key of the home domain admin; re-reads source state, checks the sequence is finalized) for an EIP-712 signature | none: `grant_relay.py` forwards the board signature | real `relayer/attestor/service.py`, one signature per message |
+| Delivery | `relayer/app/chain_relayer.py` (poll, outbox, checkpoint, estimate gas, wait receipt) | `grant_relay.py` (poll, outbox, checkpoint) | the unmodified `ChainRelayer`, one process per provider, poll 1 s |
+| Import | `submitCrossDomainMessage` (admin attestation, trusted remote signer, sequence per object, replay digest); a declaration also needs the board's authorization (`setBoardAuthorization`) | `ReplicatedConsentStore.importGrant` (board signature only) | `submitCrossDomainMessage` on the provider's `FederationConsent` |
+| Provider-side object | mirror keyed by (source domain, board, prefix), addressed to the provider domain, **not consumer-scoped** (see `MIRROR_SCOPE_FINDING.md`) | consumer-scoped grant (board, provider, consumer, prefix, version) | the mirror; effect observed as `matchCrossDomainConsent(...).boardLevelOk == false` |
+| Trust | board key authenticates intent; admin attests provenance of the event (not proven on chain) | board key only: no statement on event provenance | both, as in the protocol |
+
+Consequences. (1) The light arm is a lower bound of the authenticated path, not the protocol path; the difference is the attestation round trip and the board's home-chain transaction. (2) "Zero board transactions" holds only for the light arm; on the authenticated path the board sends N_p transactions on one chain. (3) A safe consumer-scoped lease predicate over the mirror does not exist in the repository, so the active-session test (Table IV) cannot run the authenticated arm; see `results/v8/README.md`.

@@ -1,0 +1,8 @@
+model	lemma	result	seconds
+onboarding_core	accepted_sequences_strictly_increase	timeout_300s	300.7
+onboarding	onboarding_import_requires_board_signature	timeout_300s	301.2
+onboarding	no_double_import_same_sequence	timeout_300s	301.2
+onboarding	cross_stack_independence_exists	timeout_300s	301.3
+leasing	local_board_withdrawal_blocks_future_leases	timeout_300s	301.6
+leasing	local_relation_withdrawal_blocks_future_leases	timeout_300s	301.7
+done

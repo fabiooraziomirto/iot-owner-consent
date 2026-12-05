@@ -1,0 +1,10 @@
+{
+  "rpc_url": "http://hardhat-node:8545",
+  "federation_consent_address": "0x0000000000000000000000000000000000000000",
+  "external_domain_id": "0x0000000000000000000000000000000000000000",
+  "stack_id": "demo-device-fleet-a",
+  "device_id_prefixes": ["device-a-"],
+  "action": "declare",
+  "faucet_private_key": null,
+  "destination_rpc_url": "http://hardhat-node-domain-b:8545"
+}

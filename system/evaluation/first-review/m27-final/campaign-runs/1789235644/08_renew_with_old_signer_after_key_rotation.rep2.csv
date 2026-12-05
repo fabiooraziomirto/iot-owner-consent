@@ -1,0 +1,4 @@
+scenario,variant,esito_atteso,esito_osservato,dettaglio,timestamp_utc
+"08_renew_with_old_signer_after_key_rotation","chiave vecchia","rigetto on-chain","pass","{""outcome"":""rejected"",""reason"":""execution reverted: \""Invalid signature\""""}","2026-09-12T19:43:39Z"
+"08_renew_with_old_signer_after_key_rotation","lease attiva post-rotazione","non invalidata retroattivamente","pass","before={""isLeased"":true,""leasedBy"":""0xe42f4612e154153B68e241e8FDe337e0c4dD6bBD"",""expiresAt"":1789244528} after={""isLeased"":true,""leasedBy"":""0xe42f4612e154153B68e241e8FDe337e0c4dD6bBD"",""expiresAt"":1789244528}","2026-09-12T19:43:39Z"
+"08_renew_with_old_signer_after_key_rotation","chiave nuova","successo on-chain","pass","{""outcome"":""accepted"",""txHash"":""0x161a6e9bce086c39ce26b0833c1fcd8b3bcc0a0d56224c6bb8708cd37bd70f50"",""blockNumber"":8056,""gasUsed"":""139073""}","2026-09-12T19:43:39Z"

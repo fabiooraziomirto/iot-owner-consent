@@ -1,0 +1,42 @@
+{
+ "kind": "outage",
+ "block_ms": 12000,
+ "events": 2,
+ "arms": "sponsored,light,auth",
+ "outage_s": 30,
+ "outage_target": "relayer",
+ "np": [
+  5,
+  20
+ ],
+ "reps": 10,
+ "parallel": 3,
+ "order_seed": 20261202,
+ "phase_seed": 20261202,
+ "commit": "4872874b7154f527e050ba706b717de9f2510f1e",
+ "dirty_files": "M infra.py\n M ../results/analysis-v6.log\n M ../results/analysis-v6/fig-tradeoff.pdf\n M ../results/analysis-v6/macros.tex\n M ../results/analysis-v6/model/macros-model.tex\n M ../results/analysis-v6/model_eval.log\n M ../workspace/board_agent/agent.py\n M ../workspace/board_agent/tests/test_agent.py\n M ../workspace/chain/contracts/FederationConsent.sol\n M ../workspace/gateway/app/dataplane_guard.py\n M ../workspace/gateway/tests/test_dataplane_guard.py\n?? ../PATH_AUDIT_v8.md\n?? ../analysis/v8_analysis.py\n?? exposure_sublost.py\n?? exposure_v8.py\n?? placement_v8.py\n?? run_v8_campaign.py\n?? ../pipeline_v8.sh\n?? ../pipeline_v8b.sh\n?? ../protocol/\n?? ../results/v8/\n?? ../workspace/chain/contracts/eval/FederationConsentSponsored.sol\n?? ../workspace/chain/test/eval/SponsoredRevocation.test.ts",
+ "host": "TESTBED-HOST",
+ "platform": "Linux-6.8.12-18-pve-x86_64-with-glibc2.35",
+ "cpus": 16,
+ "started_utc": "20261202T160454Z",
+ "loadavg_start": [
+  25.89208984375,
+  27.68603515625,
+  28.31103515625
+ ],
+ "command": "campaigns/run_v8_campaign.py results/v8/outage outage --reps 10 --parallel 3 --seed 20261202",
+ "poll_s": 1.0,
+ "relayer": "relayer/app/chain_relayer.py (unmodified) + relayer/attestor/service.py, one relayer per provider",
+ "code_sha256": {
+  "placement_v8.py": "456d3442aac923c341de7368e3ec57e64657dda6193891ffe69ae6034ef4294d",
+  "run_v8_campaign.py": "b8f1226b52de4ad0bc15514c28c388fa739072a7ba74753152681799703ea36c",
+  "placement_cost.py": "0c0f692f245ef603b1b0c47281636163b0428c675e89939a41d6615dd857a713",
+  "grant_relay.py": "2b9aedb24336917b7e40980e8216766b6caaf726a2688207d4391c0911850781",
+  "infra.py": "929bf0e00367addc02a2fd6527dadade8780da981a8af866841357d4a976d189",
+  "../workspace/chain/contracts/eval/FederationConsentSponsored.sol": "ff42c1ab70abe7e57d340ee28c4cff0b1d3bf9032d60a905b91b7e8bfbeb52a1",
+  "../workspace/chain/contracts/FederationConsent.sol": "1031dc24049ef18572b42579a174952d1a1c330901dfd3675ff7f21194dcd10e",
+  "../workspace/relayer/app/chain_relayer.py": "3aed36808284f0fbeb05dfcdc135679b714905d36884c295b426613aa724200c",
+  "../workspace/relayer/attestor/service.py": "2a37df987fecb2d31c4e1e5f5b6805fa01f4918c235a94898b00a19781b1b4e7",
+  "../workspace/board_agent/agent.py": "c80b633504b02d9516790731bacbef3868dd61637565359df6da57f2a0b72af9"
+ }
+}

@@ -1,0 +1,13 @@
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{1\,req/s ($G$=10)} & 10\,req/s & \multicolumn{2}{c}{Authorization (ms)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){5-6}
+RTT & $W$ (s) & drain (s) & $W$ (s) & contract & service \\
+\midrule
+no emulation & 0.56 & 0.40 & 1.2 & 18 & 7 \\
+20\,ms & 3.17 & 3.03 & 7.8 & 189 & 28 \\
+50\,ms & 7.04 & 6.90 & 17.3 & 441 & 60 \\
+50\,ms, 1\% loss & 7.90 & 7.76 & 19.5 & 449 & 61 \\
+100\,ms & 13.62 & 13.48 & 33.1 & 858 & 208 \\
+\bottomrule
+\end{tabular}

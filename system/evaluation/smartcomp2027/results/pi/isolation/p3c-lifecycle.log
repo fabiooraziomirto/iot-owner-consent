@@ -1,0 +1,15 @@
+# P3(c) 2026-12-05T09:47:44Z LR=iotronic (non-root): plugin lifecycle through IoTronic domain A
+## board
+| lr_version   | 0.4.17                                                           |
+| session      | 8207740154552420                                                 |
+| status       | online                                                           |
+## plugin-remove
+Removed plugin isolation_probe from board rasp
+## plugin-inject
+Injected plugin isolation_probe from board rasp
+## plugin-action PluginCall
+{"list_state": {"ok": false, "error": "PermissionError"}, "socket_sign_attacker_signed": {"value": {"agent_ok": false, "agent_error": "not signed by the board owner"}, "ok": true}, "socket_address": {"value": {"ok": true, "address": "0xd418a783f35Df127D55Df713
+## plugin-remove (end)
+Removed plugin isolation_probe from board rasp
+## board after
+| status       | online                                                           |

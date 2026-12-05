@@ -1,0 +1,42 @@
+{
+ "what": "constrained-board parallel submission (emulation)",
+ "np": [
+  1,
+  2,
+  5,
+  10,
+  20
+ ],
+ "limits": [
+  [
+   "0.25",
+   "256m"
+  ],
+  [
+   "1.0",
+   "256m"
+  ],
+  [
+   "0",
+   "0"
+  ]
+ ],
+ "reps": 30,
+ "seed": 20261119,
+ "image": "s4t-ws3-base:2",
+ "commit": "555a038d294a4383044db46ac124f72f8c4c42c7",
+ "code_sha256": {
+  "board_parallel.py": "dc4243aab3ada1a545a4fc3a7a9d3c39bb83ca64b4179a36b63d47a2104cbf8a",
+  "agent.py": "f71dc408e55d3fce0a975a1a07ed5c59d45483f83ef604a0d86300c52e970370",
+  "lr_plugin_consent_via_agent.py": "e8320534cb0ba5afda3d4bd2702c7a772eca928d131d3f119005a1df9eee72b3"
+ },
+ "host": "ubuntu",
+ "platform": "Linux-6.8.0-52-generic-x86_64-with-glibc2.39",
+ "cpus": 32,
+ "started_utc": "20261119T023345Z",
+ "loadavg_start": [
+  0.11865234375,
+  1.34716796875,
+  3.0185546875
+ ]
+}

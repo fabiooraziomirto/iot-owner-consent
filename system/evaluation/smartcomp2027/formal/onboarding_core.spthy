@@ -1,0 +1,134 @@
+theory OnboardingCore
+begin
+
+builtins: natural-numbers
+
+/*
+ * Core state machine for FederationConsent.submitCrossDomainMessage*.
+ *
+ * This model intentionally omits signatures and permits the network to supply
+ * every message field. It is therefore an over-approximation for replay and
+ * sequence safety: adding the admin/board signature gates can only remove
+ * accepted traces. MessageType and ObjectKey are opaque public terms here;
+ * MODEL_MAPPING.md fixes their Solidity interpretation.
+ *
+ * The natural-number encoding is exact for the contract's strict test:
+ * the first accepted sequence is any positive nat (the Solidity default is
+ * zero); every later acceptance carries GreaterThan(seq,last), constrained
+ * below to last < seq. Gaps are deliberately allowed.
+ */
+
+// A digest is a mapping entry initially false. The input is public because an
+// attacker may submit/replay any envelope, but the storage slot is unique.
+rule InitDigestSlot:
+  [ In(<'CrossDomain', typ, object, %seq, digest>) ]
+  --[ DigestSlotInit(digest) ]->
+  [ DigestState(digest, 'unprocessed') ]
+
+// Each `(sourceDomainId, objectKey)` has one storage slot, initially with the
+// Solidity default high-water mark zero. `uninitialized` is used because the
+// natural-number theory has no literal zero.
+rule InitObjectSlot:
+  [ In(<'CrossDomain', typ, object, %seq, digest>) ]
+  --[ ObjectSlotInit(object) ]->
+  [ MirrorState(object, 'inactive', 'uninitialized') ]
+
+// First accepted message: every Tamarin natural is positive, hence > Solidity
+// default 0. The type controls whether the mirror becomes active or inactive.
+rule ApplyFirstDeclared:
+  [ In(<'CrossDomain', 'Declared', object, %seq, digest>),
+    DigestState(digest, 'unprocessed'),
+    MirrorState(object, status, 'uninitialized') ]
+  --[ Imported('Declared', object, %seq, digest) ]->
+  [ DigestState(digest, 'processed'),
+    MirrorState(object, 'active', %seq) ]
+
+rule ApplyFirstRevoked:
+  [ In(<'CrossDomain', 'Revoked', object, %seq, digest>),
+    DigestState(digest, 'unprocessed'),
+    MirrorState(object, status, 'uninitialized') ]
+  --[ Imported('Revoked', object, %seq, digest) ]->
+  [ DigestState(digest, 'processed'),
+    MirrorState(object, 'inactive', %seq) ]
+
+// Later messages may have gaps, precisely as in
+// `message.sequence > lastAppliedSequenceByObject[...]`.
+rule ApplyLaterDeclared:
+  [ In(<'CrossDomain', 'Declared', object, %seq, digest>),
+    DigestState(digest, 'unprocessed'),
+    MirrorState(object, status, %last) ]
+  --[ GreaterThan(%seq, %last),
+      HighWaterAdvanced(object, %last, %seq),
+      Imported('Declared', object, %seq, digest) ]->
+  [ DigestState(digest, 'processed'),
+    MirrorState(object, 'active', %seq) ]
+
+rule ApplyLaterRevoked:
+  [ In(<'CrossDomain', 'Revoked', object, %seq, digest>),
+    DigestState(digest, 'unprocessed'),
+    MirrorState(object, status, %last) ]
+  --[ GreaterThan(%seq, %last),
+      HighWaterAdvanced(object, %last, %seq),
+      Imported('Revoked', object, %seq, digest) ]->
+  [ DigestState(digest, 'processed'),
+    MirrorState(object, 'inactive', %seq) ]
+
+restriction GreaterThan:
+  "All x y #i. GreaterThan(x,y) @ #i ==> y ⊏ x"
+
+restriction UniqueDigestSlot:
+  "All digest #i #j.
+     DigestSlotInit(digest) @ #i & DigestSlotInit(digest) @ #j ==> #i = #j"
+
+restriction UniqueObjectSlot:
+  "All object #i #j.
+     ObjectSlotInit(object) @ #i & ObjectSlotInit(object) @ #j ==> #i = #j"
+
+// ============================== LEMMAS ==============================
+
+lemma core_reachable:
+  exists-trace
+  "Ex object digest seq #i. Imported('Declared',object,seq,digest) @ #i"
+
+// Digest replay is rejected even for a fully adversarial message source.
+lemma no_double_import_same_digest [use_induction]:
+  "All typ object seq digest #i #j.
+     Imported(typ,object,seq,digest) @ #i &
+     Imported(typ,object,seq,digest) @ #j
+     ==> #i = #j"
+
+// Exact single-transition invariant corresponding to the Solidity require at
+// FederationConsent.sol:879-884. It is intentionally separate from the
+// transitive global lemma below.
+lemma every_highwater_update_is_strict:
+  "All object old new #i.
+     HighWaterAdvanced(object,old,new) @ #i ==> old ⊏ new"
+
+// A non-initial update consumes the mirror value written by an earlier import
+// of this same object. Together with `every_highwater_update_is_strict`, this
+// is the provenance step needed for transitive monotonicity.
+lemma highwater_predecessor_was_imported [use_induction, reuse]:
+  "All object old new #i.
+     HighWaterAdvanced(object,old,new) @ #i
+     ==> (Ex typ digest #j.
+           Imported(typ,object,old,digest) @ #j & #j < #i)"
+
+// The per-object high-water mark never decreases. This permits gaps but rules
+// out accepting an older or equal sequence after a later accepted one.
+lemma accepted_sequences_strictly_increase [use_induction, reuse]:
+  "All typ1 typ2 object seq1 seq2 digest1 digest2 #i #j.
+     Imported(typ1,object,seq1,digest1) @ #i &
+     Imported(typ2,object,seq2,digest2) @ #j & #i < #j
+     ==> seq1 ⊏ seq2"
+
+// Separate object keys do not share a mirror or high-water slot. The witness
+// uses two distinct public keys supplied by the adversary, which is stronger
+// than assuming honest delivery.
+lemma cross_object_independence_exists:
+  exists-trace
+  "Ex objectX objectY digestX digestY seqX seqY #i #j.
+     not (objectX = objectY) &
+     Imported('Revoked',objectX,seqX,digestX) @ #i &
+     Imported('Declared',objectY,seqY,digestY) @ #j"
+
+end

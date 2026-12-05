@@ -1,0 +1,272 @@
+{
+ "kind": "pipe",
+ "harness": "revocation_v3.py (harness_version 3)",
+ "reps": 10,
+ "parallel": 2,
+ "order_seed": 20261120,
+ "rep_seed": "20261119 + rep (revocation_v3.py default)",
+ "grid": [
+  {
+   "O": 0,
+   "B": 10,
+   "R": 1,
+   "K": 4,
+   "mining": "interval",
+   "block_ms": 1000,
+   "relay": "pipe"
+  },
+  {
+   "O": 0,
+   "B": 10,
+   "R": 10,
+   "K": 24,
+   "mining": "interval",
+   "block_ms": 1000,
+   "relay": "pipe"
+  },
+  {
+   "O": 0,
+   "B": 100,
+   "R": 1,
+   "K": 4,
+   "mining": "interval",
+   "block_ms": 1000,
+   "relay": "pipe"
+  },
+  {
+   "O": 0,
+   "B": 100,
+   "R": 10,
+   "K": 24,
+   "mining": "interval",
+   "block_ms": 1000,
+   "relay": "pipe"
+  },
+  {
+   "O": 30,
+   "B": 10,
+   "R": 1,
+   "K": 4,
+   "mining": "interval",
+   "block_ms": 1000,
+   "relay": "pipe"
+  },
+  {
+   "O": 30,
+   "B": 10,
+   "R": 10,
+   "K": 24,
+   "mining": "interval",
+   "block_ms": 1000,
+   "relay": "pipe"
+  },
+  {
+   "O": 30,
+   "B": 100,
+   "R": 1,
+   "K": 4,
+   "mining": "interval",
+   "block_ms": 1000,
+   "relay": "pipe"
+  },
+  {
+   "O": 30,
+   "B": 100,
+   "R": 10,
+   "K": 24,
+   "mining": "interval",
+   "block_ms": 1000,
+   "relay": "pipe"
+  },
+  {
+   "O": 0,
+   "B": 10,
+   "R": 1,
+   "K": 4,
+   "mining": "interval",
+   "block_ms": 12000,
+   "relay": "pipe"
+  },
+  {
+   "O": 0,
+   "B": 10,
+   "R": 10,
+   "K": 24,
+   "mining": "interval",
+   "block_ms": 12000,
+   "relay": "pipe"
+  },
+  {
+   "O": 0,
+   "B": 100,
+   "R": 1,
+   "K": 4,
+   "mining": "interval",
+   "block_ms": 12000,
+   "relay": "pipe"
+  },
+  {
+   "O": 0,
+   "B": 100,
+   "R": 10,
+   "K": 24,
+   "mining": "interval",
+   "block_ms": 12000,
+   "relay": "pipe"
+  },
+  {
+   "O": 30,
+   "B": 10,
+   "R": 1,
+   "K": 4,
+   "mining": "interval",
+   "block_ms": 12000,
+   "relay": "pipe"
+  },
+  {
+   "O": 30,
+   "B": 10,
+   "R": 10,
+   "K": 24,
+   "mining": "interval",
+   "block_ms": 12000,
+   "relay": "pipe"
+  },
+  {
+   "O": 30,
+   "B": 100,
+   "R": 1,
+   "K": 4,
+   "mining": "interval",
+   "block_ms": 12000,
+   "relay": "pipe"
+  },
+  {
+   "O": 30,
+   "B": 100,
+   "R": 10,
+   "K": 24,
+   "mining": "interval",
+   "block_ms": 12000,
+   "relay": "pipe"
+  }
+ ],
+ "params": {
+  "O0_B10_R1_K4_interval_pipe": {
+   "cap": 240.0,
+   "pre": 3.0,
+   "workers": 70,
+   "timeout": 2040
+  },
+  "O0_B10_R10_K24_interval_pipe": {
+   "cap": 240.0,
+   "pre": 3.0,
+   "workers": 124,
+   "timeout": 2040
+  },
+  "O0_B100_R1_K4_interval_pipe": {
+   "cap": 240.0,
+   "pre": 3.0,
+   "workers": 70,
+   "timeout": 2040
+  },
+  "O0_B100_R10_K24_interval_pipe": {
+   "cap": 240.0,
+   "pre": 3.0,
+   "workers": 124,
+   "timeout": 2040
+  },
+  "O30_B10_R1_K4_interval_pipe": {
+   "cap": 240.0,
+   "pre": 3.0,
+   "workers": 70,
+   "timeout": 2070
+  },
+  "O30_B10_R10_K24_interval_pipe": {
+   "cap": 240.0,
+   "pre": 3.0,
+   "workers": 124,
+   "timeout": 2070
+  },
+  "O30_B100_R1_K4_interval_pipe": {
+   "cap": 240.0,
+   "pre": 3.0,
+   "workers": 70,
+   "timeout": 2070
+  },
+  "O30_B100_R10_K24_interval_pipe": {
+   "cap": 240.0,
+   "pre": 3.0,
+   "workers": 124,
+   "timeout": 2070
+  },
+  "O0_B10_R1_K4_interval12000_pipe": {
+   "cap": 240.0,
+   "pre": 24.0,
+   "workers": 136,
+   "timeout": 2040
+  },
+  "O0_B10_R10_K24_interval12000_pipe": {
+   "cap": 240.0,
+   "pre": 24.0,
+   "workers": 784,
+   "timeout": 2040
+  },
+  "O0_B100_R1_K4_interval12000_pipe": {
+   "cap": 240.0,
+   "pre": 24.0,
+   "workers": 136,
+   "timeout": 2040
+  },
+  "O0_B100_R10_K24_interval12000_pipe": {
+   "cap": 240.0,
+   "pre": 24.0,
+   "workers": 784,
+   "timeout": 2040
+  },
+  "O30_B10_R1_K4_interval12000_pipe": {
+   "cap": 258.0,
+   "pre": 24.0,
+   "workers": 136,
+   "timeout": 2088
+  },
+  "O30_B10_R10_K24_interval12000_pipe": {
+   "cap": 258.0,
+   "pre": 24.0,
+   "workers": 784,
+   "timeout": 2088
+  },
+  "O30_B100_R1_K4_interval12000_pipe": {
+   "cap": 258.0,
+   "pre": 24.0,
+   "workers": 136,
+   "timeout": 2088
+  },
+  "O30_B100_R10_K24_interval12000_pipe": {
+   "cap": 258.0,
+   "pre": 24.0,
+   "workers": 784,
+   "timeout": 2088
+  }
+ },
+ "code_sha256": {
+  "revocation_v3.py": "c0a550bd08ccd45f417cbb72a5c1470708d16c4a1a4c544fc08f21d63f673158",
+  "revocation.py": "fecd75d3ab0e13babe3b175cde5d147a5d699a2df6a445ff599a298e42124d4c",
+  "grant_relay.py": "2b9aedb24336917b7e40980e8216766b6caaf726a2688207d4391c0911850781",
+  "infra.py": "73789e7ff9a66b8679e1eabd13febdd79cca90e9201a646205ee551805333598",
+  "run_review2_campaign.py": "3e241d01a7846dd61f8a8e48af2059a818314b02d17b9f09dcee45af82a420af"
+ },
+ "driver_seed": 20261120,
+ "harness_version": 4,
+ "commit": "cd2b612f5ac42b4562becc3211262418fb37b0bb",
+ "host": "ubuntu",
+ "platform": "Linux-6.8.0-52-generic-x86_64-with-glibc2.39",
+ "python": "3.12.3",
+ "cpus": 32,
+ "started_utc": "20261119T120339Z",
+ "loadavg_start": [
+  3.4716796875,
+  5.43017578125,
+  7.38037109375
+ ]
+}

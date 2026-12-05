@@ -1,0 +1,181 @@
+[
+ {
+  "name": "valid create",
+  "call": "create",
+  "expect": null
+ },
+ {
+  "name": "wrong operation",
+  "call": "create",
+  "over": {
+   "operation": 1
+  },
+  "expect": "Wrong operation for this call"
+ },
+ {
+  "name": "wrong provider",
+  "call": "create",
+  "over": {
+   "providerDomainId": "$other"
+  },
+  "expect": "Not addressed to this provider"
+ },
+ {
+  "name": "stale policy version",
+  "call": "create",
+  "over": {
+   "policyVersion": 2
+  },
+  "expect": "Policy is not active"
+ },
+ {
+  "name": "wrong policy hash",
+  "call": "create",
+  "over": {
+   "policyHash": "$hashx"
+  },
+  "expect": "Policy is not active"
+ },
+ {
+  "name": "bad signature",
+  "call": "create",
+  "signer": "stranger",
+  "expect": "Invalid signature"
+ },
+ {
+  "name": "untrusted consumer",
+  "call": "create",
+  "over": {
+   "consumerDomainId": "$stranger"
+  },
+  "signer": "stranger",
+  "expect": "Consumer domain not trusted"
+ },
+ {
+  "name": "TTL over cap",
+  "call": "create",
+  "ttl": 7200,
+  "expect": "TTL exceeds protocol cap"
+ },
+ {
+  "name": "unknown device",
+  "call": "create",
+  "over": {
+   "deviceId": "ghost-9"
+  },
+  "expect": "Device not found"
+ },
+ {
+  "name": "nonce reuse",
+  "call": "create",
+  "pre": [
+   "create_nonce_777"
+  ],
+  "over": {
+   "nonce": 777
+  },
+  "expect": "Nonce already used"
+ },
+ {
+  "name": "already leased",
+  "call": "create",
+  "pre": [
+   "create"
+  ],
+  "expect": "Node already leased"
+ },
+ {
+  "name": "release without lease",
+  "call": "release",
+  "expect": "Node not leased"
+ },
+ {
+  "name": "renew without lease",
+  "call": "renew",
+  "expect": "Node not leased"
+ },
+ {
+  "name": "valid renew",
+  "call": "renew",
+  "pre": [
+   "create"
+  ],
+  "expect": null
+ },
+ {
+  "name": "valid release",
+  "call": "release",
+  "pre": [
+   "create"
+  ],
+  "expect": null
+ },
+ {
+  "name": "release by other consumer without consent",
+  "call": "release",
+  "pre": [
+   "create"
+  ],
+  "over": {
+   "consumerDomainId": "$other"
+  },
+  "signer": "other",
+  "expect": "Provider board consent toward consumer is inactive"
+ },
+ {
+  "name": "no consent",
+  "call": "create",
+  "consent": "none",
+  "expect": "Provider board consent toward consumer is inactive"
+ },
+ {
+  "name": "revoked consent",
+  "call": "create",
+  "consent": "revoked",
+  "expect": "Provider board consent toward consumer is inactive"
+ },
+ {
+  "name": "release after revoked consent",
+  "call": "release",
+  "pre": [
+   "create",
+   "revoke"
+  ],
+  "expect": "Provider board consent toward consumer is inactive"
+ },
+ {
+  "name": "create over expired lease",
+  "call": "create",
+  "pre": [
+   "create_short",
+   "expire"
+  ],
+  "expect": null
+ },
+ {
+  "name": "release of expired lease by holder",
+  "call": "release",
+  "pre": [
+   "create_short",
+   "expire"
+  ],
+  "expect": null
+ },
+ {
+  "name": "renew of expired lease",
+  "call": "renew",
+  "pre": [
+   "create_short",
+   "expire"
+  ],
+  "expect": "Lease expired"
+ },
+ {
+  "name": "create before expiry is busy",
+  "call": "create",
+  "pre": [
+   "create_short"
+  ],
+  "expect": "Node already leased"
+ }
+]

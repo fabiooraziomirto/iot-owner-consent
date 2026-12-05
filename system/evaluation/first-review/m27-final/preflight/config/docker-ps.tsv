@@ -1,0 +1,57 @@
+domain-b-gateway-1	domain-b-gateway	Up About an hour
+domain-c-gateway-1	domain-c-gateway	Up 3 hours
+bootstrap-lr-c-01	s4t-bootstrap-lr:local	Up 24 hours
+keystone-domain-c	mdslab/iotronic-keystone	Up 2 days (healthy)
+iotronic-conductor-domain-c	mdslab/iotronic-conductor:latest	Up 2 days (healthy)
+domain-c-ui-1	domain-c-ui	Up 2 days
+domain-c-notification-1	domain-c-notification	Up 3 hours
+domain-c-onboarding-controller-1	domain-c-onboarding-controller	Up 3 hours
+domain-c-owner-auto-approver-1	06a2200e4333	Up 6 hours
+domain-a-gateway-1	domain-a-gateway	Up About an hour
+domain-b-onboarding-controller-1	domain-b-onboarding-controller	Up 3 hours
+domain-a-onboarding-controller-1	domain-a-onboarding-controller	Up 3 hours
+domain-b-ui-1	domain-b-ui	Up 2 days
+domain-b-notification-1	domain-b-notification	Up 3 hours
+domain-b-owner-auto-approver-1	c55d500169f1	Up 6 hours
+domain-a-notification-1	domain-a-notification	Up 3 hours
+domain-a-owner-auto-approver-1	e9ec7d96d82b	Up 6 hours
+iotronic-ui	s4t-iotronic-ui:local	Up 2 days
+bootstrap-lr-01	c3e7674d2748	Up 2 days
+bootstrap-lr-02	c3e7674d2748	Up 2 days
+domain-a-hardhat-node-1	domain-a-hardhat-node	Up 2 days (healthy)
+iotronic-wagent-domain-c	mdslab/iotronic-wagent:latest	Up 3 days
+iotronic-ui-domain-c	mdslab/iotronic-ui:latest	Up 3 days
+crossbar-domain-c	crossbario/crossbar	Up 3 days
+lightning-rod-domain-c	mdslab/lrod	Up 3 days
+rabbitmq-domain-c	rabbitmq:3.7-management	Up 3 days (healthy)
+iotronic-wstun-domain-c	mdslab/iotronic-wstun:latest	Up 3 days
+ca_service-domain-c	debian:buster	Up 3 days
+iotronic-db-domain-c	mariadb:focal	Up 3 days (healthy)
+domain-c-hardhat-node-1	domain-c-hardhat-node	Up 3 days (healthy)
+domain-c-mailpit-1	axllent/mailpit	Up 3 days (healthy)
+domain-b-hardhat-node-1	domain-b-hardhat-node	Up 3 days (healthy)
+lightning-rod-domain-b	mdslab/lrod	Up 3 days
+lightning-rod	mdslab/lrod	Up 3 days
+crossbar-domain-b	crossbario/crossbar	Up 3 days
+ca_service-domain-b	debian:buster	Up 3 days
+crossbar	crossbario/crossbar	Up 3 days
+ca_service	debian:buster	Up 3 days
+iotronic-wstun-domain-b	mdslab/iotronic-wstun:latest	Up 3 days
+iotronic-wstun	mdslab/iotronic-wstun:latest	Up 3 days
+iotronic-wagent-domain-b	mdslab/iotronic-wagent:latest	Up 3 days
+iotronic-conductor-domain-b	mdslab/iotronic-conductor:latest	Up 3 days (healthy)
+keystone-domain-b	mdslab/iotronic-keystone	Up 3 days (healthy)
+iotronic-ui-domain-b	mdslab/iotronic-ui:latest	Up 3 days
+iotronic-db-domain-b	mariadb:focal	Up 3 days (healthy)
+rabbitmq-domain-b	rabbitmq:3.7-management	Up 3 days (healthy)
+iotronic-wagent	mdslab/iotronic-wagent:latest	Up 3 days
+iotronic-conductor	mdslab/iotronic-conductor:latest	Up 3 days (healthy)
+keystone	mdslab/iotronic-keystone	Up 3 days (healthy)
+rabbitmq	rabbitmq:3.7-management	Up 3 days (healthy)
+iotronic-db	mariadb:focal	Up 3 days (healthy)
+domain-a-mailpit-1	axllent/mailpit	Up 3 days (healthy)
+domain-b-mailpit-1	axllent/mailpit	Up 3 days (healthy)
+research-experiment-runner	research-platform-experiment-runner	Up 12 days
+research-postgres	75f5a96988cd	Up 12 days (healthy)
+research-ollama	ollama/ollama:latest	Up 12 days (healthy)
+open-webui	ghcr.io/open-webui/open-webui:main	Up 12 days (healthy)

@@ -1,0 +1,206 @@
+# Docker Compose template for the Base Stack, parameterized per domain (M14).
+#
+# Not meant to be launched directly from here: deploy/render-domain.sh copies it into
+# deploy/domain-a/docker-compose.yml and deploy/domain-b/docker-compose.yml, next to the respective
+# generated .env. The ${VAR:-default} variables are resolved by Docker Compose reading the
+# .env file in the same directory as docker-compose.yml -- which is why the build contexts are
+# ../../<module> (domains live one level below deploy/, not directly inside deploy/).
+#
+# Isolation between domains: dedicated Docker network (name from NETWORK_NAME), dedicated host ports,
+# state bind mounts (deployments/config/notification) under a domain-local ./state/ instead of
+# the shared ../chain/*. The source code (chain/, gateway/, notification/, ui/) remains
+# shared read-only through the build context: it is the same code, not state.
+services:
+  hardhat-node:
+    build:
+      context: ../../chain
+      dockerfile: Dockerfile
+    environment:
+      - HARDHAT_MNEMONIC=${HARDHAT_MNEMONIC}
+    ports:
+      - "${RPC_PORT:-8545}:8545"
+    networks:
+      - domain-net
+      # M16: second network, shared only with the IoTronic stack *of the same domain* (never with
+      # the other domain), so that a real board can reach the RPC of its own domain to
+      # directly submit declareBoardConsent/revokeBoardConsent with its own key.
+      # Bridging pattern already proven in M9.2 (then between the Base Stack and the Pipeline Stack within
+      # a single domain, here reapplied per domain).
+      - iotronic-bridge
+    healthcheck:
+      # Node.js fetch API is available in node >= 18 to do a quick HTTP check
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8545').then(() => process.exit(0)).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  contract-deployer:
+    build:
+      context: ../../chain
+      dockerfile: Dockerfile
+    command: ["npx", "hardhat", "run", "scripts/deploy.ts", "--network", "docker"]
+    volumes:
+      - ./state/deployments:/app/deployments
+    depends_on:
+      hardhat-node:
+        condition: service_healthy
+    networks:
+      - domain-net
+
+  owner-auto-approver:
+    build:
+      context: ../../chain
+      dockerfile: Dockerfile
+    command: ["npx", "hardhat", "run", "scripts/auto-approve-trusted.ts", "--network", "docker"]
+    env_file:
+      - .env
+    environment:
+      - TRUSTED_DEVICES_CONFIG=/app/config/trusted-devices.json
+    volumes:
+      - ./state/deployments:/app/deployments
+      - ./state/config:/app/config:ro
+    depends_on:
+      contract-deployer:
+        condition: service_completed_successfully
+    networks:
+      - domain-net
+
+  gateway:
+    build:
+      context: ../../gateway
+      dockerfile: Dockerfile
+    ports:
+      - "${GATEWAY_PORT:-8000}:8000"
+    volumes:
+      - ./state/deployments:/app/deployments
+      - ../../chain/artifacts:/app/artifacts
+      - ./state/config:/app/config
+      - ./state/gateway:/app/state
+    env_file:
+      - .env
+    environment:
+      - RPC_URL=http://hardhat-node:8545
+      - DEPLOYMENTS_PATH=/app/deployments/localhost.json
+      - LEASING_DEPLOYMENTS_PATH=/app/deployments/leasing-localhost.json
+      - ABI_PATH=/app/artifacts/contracts/OnboardingTrust.sol/OnboardingTrust.json
+      - LEASING_ABI_PATH=/app/artifacts/contracts/LeasingRegistry.sol/LeasingRegistry.json
+      - TRUSTED_DEVICES_CONFIG=/app/config/trusted-devices.json
+      - FEDERATION_DEPLOYMENTS_PATH=/app/deployments/federation-consent-localhost.json
+      - FEDERATION_ABI_PATH=/app/artifacts/contracts/FederationConsent.sol/FederationConsent.json
+      - FEDERATED_LEASING_POLICY_PATH=/app/config/federated-leasing-policy.json
+      - FEDERATION_STATE_PATH=/app/state/federated-lease-nonces.json
+    depends_on:
+      auto-onboard:
+        condition: service_completed_successfully
+      contract-deployer:
+        condition: service_completed_successfully
+    networks:
+      - domain-net
+      - iotronic-bridge
+
+  onboarding-controller:
+    build:
+      context: ../../onboarding-controller
+      dockerfile: Dockerfile
+    volumes:
+      - ./state/deployments:/app/deployments:ro
+      - ../../chain/artifacts:/app/artifacts:ro
+      - ./state/config:/app/config:ro
+      - ./state/onboarding-controller:/app/state
+    env_file:
+      - .env
+    environment:
+      - RPC_URL=http://hardhat-node:8545
+      - DEPLOYMENTS_PATH=/app/deployments/localhost.json
+      - FEDERATION_DEPLOYMENTS_PATH=/app/deployments/federation-consent-localhost.json
+      - ONBOARDING_ABI_PATH=/app/artifacts/contracts/OnboardingTrust.sol/OnboardingTrust.json
+      - FEDERATION_ABI_PATH=/app/artifacts/contracts/FederationConsent.sol/FederationConsent.json
+      - FEDERATION_ONBOARDING_POLICY=/app/config/federated-onboarding-policy.json
+    depends_on:
+      contract-deployer:
+        condition: service_completed_successfully
+    networks:
+      - domain-net
+
+  mailpit:
+    image: axllent/mailpit
+    ports:
+      - "${MAILPIT_UI_PORT:-8025}:8025"
+      - "${MAILPIT_SMTP_PORT:-1025}:1025"
+    networks:
+      - domain-net
+
+  notification:
+    build:
+      context: ../../notification
+      dockerfile: Dockerfile
+    volumes:
+      - ./state/deployments:/app/deployments
+      - ../../chain/artifacts:/app/artifacts
+      - ./state/notification:/app/state
+    env_file:
+      - .env
+    environment:
+      - RPC_URL=http://hardhat-node:8545
+      - DEPLOYMENTS_PATH=/app/deployments/localhost.json
+      - ABI_PATH=/app/artifacts/contracts/OnboardingTrust.sol/OnboardingTrust.json
+      - CHECKPOINT_FILE=/app/state/last_processed_block.txt
+      - SMTP_HOST=mailpit
+      - SMTP_PORT=1025
+    depends_on:
+      hardhat-node:
+        condition: service_healthy
+      contract-deployer:
+        condition: service_completed_successfully
+      mailpit:
+        condition: service_started
+    networks:
+      - domain-net
+
+  ui:
+    build:
+      context: ../../ui
+      dockerfile: Dockerfile
+    ports:
+      - "${UI_PORT:-8080}:8080"
+    env_file:
+      - .env
+    environment:
+      - GATEWAY_URL=http://gateway:8000
+    depends_on:
+      - gateway
+    networks:
+      - domain-net
+
+  auto-onboard:
+    build:
+      context: ../../chain
+      dockerfile: Dockerfile
+    command: ["npx", "hardhat", "run", "scripts/auto-onboard-demo-devices.ts", "--network", "docker"]
+    env_file:
+      - .env
+    environment:
+      - DEMO_DEVICE_PREFIX=${DEMO_DEVICE_PREFIX:-device-a-}
+    volumes:
+      - ./state/deployments:/app/deployments
+      - ../../chain/artifacts:/app/artifacts
+    depends_on:
+      hardhat-node:
+        condition: service_healthy
+      contract-deployer:
+        condition: service_completed_successfully
+    networks:
+      - domain-net
+
+networks:
+  domain-net:
+    name: ${NETWORK_NAME:-trust-hpc-net}
+    driver: bridge
+  # M16: external network, created by deploy/render-domain.sh before the domain starts (or by the
+  # equivalent script of the sibling IoTronic stack), shared by hardhat-node and the
+  # lightning-rod container of the same domain. "external" because two independent Compose projects
+  # (this Base Stack and the sibling IoTronic stack) must join the same already-existing network,
+  # which a network managed internally by a single Compose project does not allow.
+  iotronic-bridge:
+    name: ${IOTRONIC_BRIDGE_NETWORK:-s4t-bridge-domain-a}
+    external: true

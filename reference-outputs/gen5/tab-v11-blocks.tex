@@ -1,0 +1,13 @@
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{1\,req/s} & \multicolumn{3}{c}{10\,req/s} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Chain, relay & $G$=0 & 10 & 100 & $G$=0 & 10 & 100 \\
+\midrule
+1\,s, seq. & 4.4 & 14.5 & 104.6 & 24.4 & 34.4 & 124.2 \\
+2\,s, seq. & 8.8 & 26.9 & 207.5 & 48.0 & 67.2 & 247.4 \\
+12\,s, seq. & 48.9 & 160.9 & -- & 287.5 & 400.4 & -- \\
+1\,s, pipel. & -- & 2.5 & 4.5 & -- & 2.6 & 4.6 \\
+12\,s, pipel. & -- & 17.8 & 19.8 & -- & 17.4 & 19.0 \\
+\bottomrule
+\end{tabular}

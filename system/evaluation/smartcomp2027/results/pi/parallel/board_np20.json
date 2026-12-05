@@ -1,0 +1,437 @@
+{
+ "np": 20,
+ "trials": [
+  {
+   "mode": "par",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 603.0024840001715,
+   "receipts_all_ms": 652.8931120001289
+  },
+  {
+   "mode": "seq",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 3675.9483129999353,
+   "receipts_all_ms": 3731.9866560001174
+  },
+  {
+   "mode": "par",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 602.6832749994355,
+   "receipts_all_ms": 652.0969969997168
+  },
+  {
+   "mode": "par",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 591.8130589998327,
+   "receipts_all_ms": 641.7126129999815
+  },
+  {
+   "mode": "seq",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 3665.3320280001935,
+   "receipts_all_ms": 3720.6117630003064
+  },
+  {
+   "mode": "par",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 567.9434839994428,
+   "receipts_all_ms": 618.5862749998705
+  },
+  {
+   "mode": "seq",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 3783.9068449993647,
+   "receipts_all_ms": 3863.330625999879
+  },
+  {
+   "mode": "seq",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 3751.9485879993226,
+   "receipts_all_ms": 3805.692326999633
+  },
+  {
+   "mode": "seq",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 3695.350637000047,
+   "receipts_all_ms": 3751.61793999996
+  },
+  {
+   "mode": "par",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 623.1321440000102,
+   "receipts_all_ms": 674.1931529995782
+  },
+  {
+   "mode": "par",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 581.1273359995539,
+   "receipts_all_ms": 633.3520809994297
+  },
+  {
+   "mode": "seq",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 3977.1981310004776,
+   "receipts_all_ms": 4080.199218999951
+  },
+  {
+   "mode": "seq",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 5548.943219999273,
+   "receipts_all_ms": 5605.707944999267
+  },
+  {
+   "mode": "seq",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 3708.9024570004767,
+   "receipts_all_ms": 3763.1624140003623
+  },
+  {
+   "mode": "seq",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 3647.825308999927,
+   "receipts_all_ms": 3698.665632000484
+  },
+  {
+   "mode": "seq",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 3737.16304699974,
+   "receipts_all_ms": 3792.212665999614
+  },
+  {
+   "mode": "par",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 596.7422200001238,
+   "receipts_all_ms": 646.7049339998994
+  },
+  {
+   "mode": "seq",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 3774.254440999357,
+   "receipts_all_ms": 3828.4768409994285
+  },
+  {
+   "mode": "par",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 601.5815440005099,
+   "receipts_all_ms": 651.0372980001193
+  },
+  {
+   "mode": "par",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 622.9420079998818,
+   "receipts_all_ms": 673.6865149996447
+  },
+  {
+   "mode": "par",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 568.9361069998995,
+   "receipts_all_ms": 619.2263749999256
+  },
+  {
+   "mode": "seq",
+   "errors": [
+    "0: ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+   ],
+   "n_ok": 19,
+   "submit_all_ms": 3664.4497779998346,
+   "receipts_all_ms": 3717.735496000387
+  },
+  {
+   "mode": "par",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 585.2145680000831,
+   "receipts_all_ms": 641.6821249995337
+  },
+  {
+   "mode": "seq",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 3866.3426370003435,
+   "receipts_all_ms": 3921.09347800033
+  },
+  {
+   "mode": "seq",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 3610.9953029999815,
+   "receipts_all_ms": 3660.7376830006615
+  },
+  {
+   "mode": "par",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 659.9740519995976,
+   "receipts_all_ms": 710.3249659994617
+  },
+  {
+   "mode": "seq",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 3757.20704700052,
+   "receipts_all_ms": 3814.3692650000958
+  },
+  {
+   "mode": "par",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 614.6128500004124,
+   "receipts_all_ms": 664.4023220005693
+  },
+  {
+   "mode": "seq",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 3710.820741999669,
+   "receipts_all_ms": 3765.0449169996136
+  },
+  {
+   "mode": "seq",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 3713.540696000564,
+   "receipts_all_ms": 3768.764311000268
+  },
+  {
+   "mode": "seq",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 3676.5317859999413,
+   "receipts_all_ms": 3729.0558189997682
+  },
+  {
+   "mode": "par",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 632.5714219992733,
+   "receipts_all_ms": 682.4277629993958
+  },
+  {
+   "mode": "par",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 597.5407940004516,
+   "receipts_all_ms": 650.3383260005648
+  },
+  {
+   "mode": "par",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 606.6288649999478,
+   "receipts_all_ms": 655.5274880001889
+  },
+  {
+   "mode": "seq",
+   "errors": [
+    "2: ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+   ],
+   "n_ok": 19,
+   "submit_all_ms": 3634.211196999786,
+   "receipts_all_ms": 3689.0080709999893
+  },
+  {
+   "mode": "par",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 628.8352069996108,
+   "receipts_all_ms": 678.4603999994943
+  },
+  {
+   "mode": "seq",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 3700.3843550000965,
+   "receipts_all_ms": 3756.125279999651
+  },
+  {
+   "mode": "par",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 633.6180320004132,
+   "receipts_all_ms": 685.7736949996251
+  },
+  {
+   "mode": "seq",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 3691.86109400016,
+   "receipts_all_ms": 3746.8561890000274
+  },
+  {
+   "mode": "par",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 610.3100339996672,
+   "receipts_all_ms": 659.9856889997682
+  },
+  {
+   "mode": "par",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 596.2974639996901,
+   "receipts_all_ms": 649.5482520003861
+  },
+  {
+   "mode": "seq",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 3786.976193000555,
+   "receipts_all_ms": 3842.4709700002495
+  },
+  {
+   "mode": "seq",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 3631.07774800028,
+   "receipts_all_ms": 3687.9933519994665
+  },
+  {
+   "mode": "seq",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 3705.0080990002243,
+   "receipts_all_ms": 3759.7551380004006
+  },
+  {
+   "mode": "par",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 620.8250640002007,
+   "receipts_all_ms": 672.3430239999288
+  },
+  {
+   "mode": "par",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 621.8041320007615,
+   "receipts_all_ms": 671.7649689999234
+  },
+  {
+   "mode": "par",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 587.9138909995163,
+   "receipts_all_ms": 637.7932099994723
+  },
+  {
+   "mode": "seq",
+   "errors": [
+    "1: ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))"
+   ],
+   "n_ok": 19,
+   "submit_all_ms": 3666.8919780004217,
+   "receipts_all_ms": 3721.4176280003812
+  },
+  {
+   "mode": "par",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 607.5577430001431,
+   "receipts_all_ms": 656.9429159999345
+  },
+  {
+   "mode": "par",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 612.2473699997499,
+   "receipts_all_ms": 661.3822839999557
+  },
+  {
+   "mode": "par",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 617.7124010000625,
+   "receipts_all_ms": 670.4452989997662
+  },
+  {
+   "mode": "seq",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 4602.184892999503,
+   "receipts_all_ms": 4656.317913999374
+  },
+  {
+   "mode": "seq",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 3672.6919420007107,
+   "receipts_all_ms": 3728.7641030006853
+  },
+  {
+   "mode": "par",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 630.9313120000297,
+   "receipts_all_ms": 684.353390999604
+  },
+  {
+   "mode": "seq",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 3678.939213999911,
+   "receipts_all_ms": 3734.028878000572
+  },
+  {
+   "mode": "seq",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 3708.870348000346,
+   "receipts_all_ms": 3762.9334430002928
+  },
+  {
+   "mode": "par",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 607.7568669998072,
+   "receipts_all_ms": 657.66707199964
+  },
+  {
+   "mode": "par",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 627.0522619997791,
+   "receipts_all_ms": 676.4165989998219
+  },
+  {
+   "mode": "seq",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 3760.477394999725,
+   "receipts_all_ms": 3815.8693160003168
+  },
+  {
+   "mode": "par",
+   "errors": [],
+   "n_ok": 20,
+   "submit_all_ms": 639.1059620000306,
+   "receipts_all_ms": 689.8860510000304
+  }
+ ],
+ "cgroup_cpu_max": null,
+ "cgroup_mem_max": null,
+ "board": "0x15801Fd75DFE2d0546009fb7Ca04Aca6De429b59",
+ "memory_peak_bytes": null,
+ "maxrss_kb_worker": 48108,
+ "maxrss_kb_agent": 47860
+}

@@ -1,0 +1,10 @@
+{
+  "created_utc": "2026-11-15T16:59:57.320293+00:00",
+  "note": "Development variant, not a frozen campaign. Mirror source-domain scope has not yet been shown equivalent to local consent toward the consumer.",
+  "sha256": {
+    "chain/contracts/LeasingRegistry.sol": "4e8c890d0fa43aea35296fba89b285c6770994d684fcb241652ee6e6980517bc",
+    "chain/contracts/eval/LeasingRegistryMirroredConsent.sol": "8663b01d2c3407bdc17afb385153923066482e7eecb119332fa1e91b204e1974",
+    "chain/contracts/eval/ConsentLookupFixture.sol": "6244fae22578ef3f44397b9609e342c8e8bdfc8553df8dd6f4f1a2f5231e53f1",
+    "chain/test/SmartcompMirrorVariant.test.ts": "7f3d523d9263619c0e634a5875b4aad701b9b3b4042f79a2fc22cc7c1c2c090e"
+  }
+}

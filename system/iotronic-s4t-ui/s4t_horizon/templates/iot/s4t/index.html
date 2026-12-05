@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "S4T Federation" %}{% endblock %}
+{% block page_header %}<div class="page-header"><h2>{% trans "S4T Federation" %}</h2>
+<p><a href="{% url 'horizon:iot:s4t:graph' %}">{% trans "View federation graph" %}</a></p>
+</div>{% endblock %}
+{% block main %}
+<p>{% trans "Lightning-rod remains registered with this IoTronic domain. Federation and leases authorize cloud use; they never create a second Lightning-rod connection." %}</p>
+{% if gateway_error %}<div class="alert alert-danger">{{ gateway_error }}</div>{% endif %}
+<h3>{% trans "IoTronic boards on this provider" %}</h3>
+<p class="text-muted">{% trans "Online means that Lightning-rod is connected to this IoTronic domain. Local onboarding records eligibility on-chain; it does not create another Lightning-rod connection." %}</p>
+<table class="table table-striped">
+  <thead><tr><th>{% trans "Device ID" %}</th><th>{% trans "Alias" %}</th><th>{% trans "Board address" %}</th><th>{% trans "LR status" %}</th><th>{% trans "LR version" %}</th><th>{% trans "Local onboarding" %}</th><th>{% trans "Action" %}</th></tr></thead>
+  <tbody>{% for board in boards %}<tr><td>{{ board.deviceId }}</td><td>{{ board.alias|default:"—" }}</td><td>{% if board.address %}<code>{{ board.address }}</code>{% else %}—{% endif %}</td><td>{{ board.status }}</td><td>{{ board.lrVersion }}</td><td>{{ board.onboardingStatus }}</td><td>{% if can_onboard and board.status == "online" and board.onboardingStatus == "NotOnboarded" %}<form method="post" action=".">{% csrf_token %}<input type="hidden" name="device_id" value="{{ board.deviceId }}"><button type="submit" class="btn btn-primary btn-sm">{% trans "Pair with S4T" %}</button></form>{% elif board.onboardingStatus == "Pending" %}<span class="text-muted">{% trans "Awaiting approval" %}</span>{% elif board.onboardingStatus == "Approved" %}<span class="text-success">{% trans "Paired" %}</span>{% else %}<span class="text-muted">{% trans "Unavailable" %}</span>{% endif %}</td></tr>{% empty %}<tr><td colspan="7">{% trans "No IoTronic boards are registered." %}</td></tr>{% endfor %}</tbody>
+</table>
+<h3>{% trans "Pre-LR bootstrap intents" %}</h3>
+<p class="text-muted">{% trans "These boards announced themselves on-chain before registering Lightning-rod. Provider approval must publish an encrypted registration envelope, never a plaintext code." %}</p>
+<table class="table table-striped"><thead><tr><th>{% trans "Enrollment ID" %}</th><th>{% trans "Board address" %}</th><th>{% trans "Expires" %}</th><th>{% trans "Approval" %}</th></tr></thead>
+<tbody>{% for intent in bootstrap_intents %}<tr><td><code>{{ intent.enrollmentId }}</code></td><td><code>{{ intent.board }}</code></td><td>{{ intent.expiresAt }}</td><td>{% if can_onboard %}<form method="post" action=".">{% csrf_token %}<input type="hidden" name="enrollment_id" value="0x{{ intent.enrollmentId }}"><input name="alias" required placeholder="{% trans 'Board alias' %}"><button type="submit" class="btn btn-primary btn-sm">{% trans "Approve bootstrap" %}</button></form>{% endif %}</td></tr>{% empty %}<tr><td colspan="4">{% trans "No pending pre-LR bootstrap intents." %}</td></tr>{% endfor %}</tbody></table>
+<h3>{% trans "Federation policy and consent" %}</h3>
+<table class="table table-striped"><thead><tr><th>{% trans "Board" %}</th><th>{% trans "Remote domain" %}</th><th>{% trans "Stack" %}</th><th>{% trans "Matched" %}</th></tr></thead>
+<tbody>{% for match in federation.matches %}<tr><td>{{ match.board }}</td><td>{{ match.remoteDomainId }}</td><td>{{ match.stackId }}</td><td>{{ match.matched }}</td></tr>{% empty %}<tr><td colspan="4">{% trans "No federated consent is currently mirrored." %}</td></tr>{% endfor %}</tbody></table>
+{% endblock %}

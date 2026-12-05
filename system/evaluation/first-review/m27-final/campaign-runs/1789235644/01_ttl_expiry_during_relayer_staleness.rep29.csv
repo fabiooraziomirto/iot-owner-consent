@@ -1,0 +1,2 @@
+scenario,variant,esito_atteso,esito_osservato,dettaglio,timestamp_utc
+"01_ttl_expiry_during_relayer_staleness","-","lease valida fino a expiresAt nonostante revoca consenso; releaseExpired funziona","pass","isLeased dopo revoca=true, dopo releaseExpired=false","2026-09-12T18:34:25Z"

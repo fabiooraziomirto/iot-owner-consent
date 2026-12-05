@@ -1,0 +1,2 @@
+scenario,variant,esito_atteso,esito_osservato,dettaglio,timestamp_utc
+"09_release_by_non_owning_consumer","-","rigetto on-chain (leasedBy mismatch)","pass","{""outcome"":""rejected"",""reason"":""execution reverted: \""Not the current leaser\""""}","2026-09-12T19:57:33Z"

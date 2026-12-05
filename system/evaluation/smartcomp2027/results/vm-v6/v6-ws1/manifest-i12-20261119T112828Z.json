@@ -1,0 +1,27 @@
+{
+ "kind": "i12",
+ "np": "1,2,3,4,5,10,20",
+ "mining": "interval",
+ "block_ms": 12000,
+ "events": 2,
+ "reps": 10,
+ "parallel": 3,
+ "order_seed": 20261120,
+ "commit": "cd2b612f5ac42b4562becc3211262418fb37b0bb",
+ "host": "ubuntu",
+ "platform": "Linux-6.8.0-52-generic-x86_64-with-glibc2.39",
+ "cpus": 32,
+ "started_utc": "20261119T112828Z",
+ "loadavg_start": [
+  8.8525390625,
+  8.43798828125,
+  8.49951171875
+ ],
+ "driver_seed": 20261120,
+ "code_sha256": {
+  "placement_cost.py": "0c0f692f245ef603b1b0c47281636163b0428c675e89939a41d6615dd857a713",
+  "grant_relay.py": "2b9aedb24336917b7e40980e8216766b6caaf726a2688207d4391c0911850781",
+  "infra.py": "73789e7ff9a66b8679e1eabd13febdd79cca90e9201a646205ee551805333598",
+  "run_ws1_campaign.py": "12db2327fa66ad93d17b0a52112fd518222b4fa920ff8595a9b4aa092d7a7127"
+ }
+}

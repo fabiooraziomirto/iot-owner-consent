@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "S4T Federation Graph" %}{% endblock %}
+{% block page_header %}<div class="page-header"><h2>{% trans "S4T Federation Graph" %}</h2></div>{% endblock %}
+{% block main %}
+<p>{% trans "The left tree shows every online IoTronic board in this domain, federated or not. Only a board with both a device-identity binding and an active FederationConsent declaration gets a colored line to an external domain -- the rest are shown too, just unconnected." %}</p>
+<p class="text-muted">{% trans "A board can also have a separate identity per protocol: its FederationConsent address is not necessarily the same address it uses for the pre-LR bootstrap table -- each on-chain protocol a board participates in can use its own key, unless it has explicitly bound them together." %}</p>
+
+<table class="table" style="width:auto;border:1px solid #ddd;margin-bottom:20px;">
+<tbody>
+<tr>
+  <td style="padding:6px 10px;"><svg width="26" height="26"><circle cx="13" cy="13" r="11" fill="#1565c0"/></svg></td>
+  <td style="padding:6px 10px 6px 0;">{% trans "this domain (the one you're viewing)" %}</td>
+  <td style="padding:6px 10px;"><svg width="26" height="26"><circle cx="13" cy="13" r="11" fill="#37474f"/></svg></td>
+  <td style="padding:6px 10px 6px 0;">{% trans "an external domain with a live relation" %}</td>
+</tr>
+<tr>
+  <td style="padding:6px 10px;"><svg width="26" height="26"><circle cx="13" cy="13" r="8" fill="#2e7d32"/></svg></td>
+  <td style="padding:6px 10px 6px 0;">{% trans "board: federated -- bound identity + active consent toward an external domain" %}</td>
+  <td style="padding:6px 10px;"><svg width="26" height="26"><circle cx="13" cy="13" r="8" fill="#bdbdbd"/></svg></td>
+  <td style="padding:6px 10px 6px 0;">{% trans "board: online, no federation activity -- not bound and/or no consent declared" %}</td>
+</tr>
+<tr>
+  <td style="padding:6px 10px;"><svg width="26" height="26"><circle cx="13" cy="13" r="8" fill="#2e7d32"/></svg></td>
+  <td style="padding:6px 10px 6px 0;">{% trans "external domain's board (right): known only because mirrored here -- always a confirmed match" %}</td>
+  <td style="padding:6px 10px;"></td>
+  <td style="padding:6px 10px 6px 0;"></td>
+</tr>
+<tr>
+  <td style="padding:6px 10px;"><svg width="26" height="14"><line x1="2" y1="7" x2="24" y2="7" stroke="#2e7d32" stroke-width="2"/></svg></td>
+  <td style="padding:6px 10px 6px 0;">{% trans "solid line: confirmed / matched" %}</td>
+  <td style="padding:6px 10px;"><svg width="26" height="14"><line x1="2" y1="7" x2="24" y2="7" stroke="#9e9e9e" stroke-width="2" stroke-dasharray="4,4"/></svg></td>
+  <td style="padding:6px 10px 6px 0;">{% trans "dashed line: declared, not (yet) confirmed" %}</td>
+</tr>
+<tr>
+  <td style="padding:6px 10px;"><svg width="26" height="14"><line x1="2" y1="7" x2="24" y2="7" stroke="#cfd8dc" stroke-width="1.5"/></svg></td>
+  <td colspan="3" style="padding:6px 10px 6px 0;">{% trans "light gray line: structural only (this board is part of this tree's own inventory) -- not itself a consent fact" %}</td>
+</tr>
+</tbody>
+</table>
+
+{% if gateway_error %}<div class="alert alert-danger">{{ gateway_error }}</div>{% endif %}
+{% if has_data %}
+<svg viewBox="0 0 1000 600" style="width:100%;max-width:1000px;height:auto;background:transparent;">
+  {% for line in svg.structuralLines %}
+  <line x1="{{ line.x1 }}" y1="{{ line.y1 }}" x2="{{ line.x2 }}" y2="{{ line.y2 }}" stroke="#cfd8dc" stroke-width="1.5" />
+  {% endfor %}
+  {% for line in svg.rootLines %}
+  <line x1="{{ line.x1 }}" y1="{{ line.y1 }}" x2="{{ line.x2 }}" y2="{{ line.y2 }}"
+        stroke="{% if line.matched %}#2e7d32{% else %}#9e9e9e{% endif %}" stroke-width="2"
+        {% if not line.matched %}stroke-dasharray="5,5"{% endif %} />
+  {% endfor %}
+  {% for line in svg.dataLines %}
+  <line x1="{{ line.x1 }}" y1="{{ line.y1 }}" x2="{{ line.x2 }}" y2="{{ line.y2 }}"
+        stroke="{% if line.matched %}#66bb6a{% else %}#bdbdbd{% endif %}" stroke-width="1.5"
+        {% if not line.matched %}stroke-dasharray="3,3"{% endif %}>
+    <title>{{ line.stack }}</title>
+  </line>
+  {% endfor %}
+
+  <circle cx="{{ svg.myRoot.x }}" cy="{{ svg.myRoot.y }}" r="26" fill="#1565c0" />
+  <text x="{{ svg.myRoot.x }}" y="{{ svg.myRoot.y }}" text-anchor="middle" dy="4" fill="#fff" font-size="11">{% trans "this domain" %}</text>
+
+  {% for leaf in svg.myLeaves %}
+  <circle cx="{{ leaf.x }}" cy="{{ leaf.y }}" r="10" fill="{% if leaf.federated %}#2e7d32{% else %}#bdbdbd{% endif %}" />
+  <text x="{{ leaf.x }}" y="{{ leaf.y }}" text-anchor="middle" dy="24" font-size="8">{{ leaf.label }}</text>
+  <title>{{ leaf.full }}</title>
+  {% endfor %}
+
+  {% for tree in svg.domains %}
+  <circle cx="{{ tree.root.x }}" cy="{{ tree.root.y }}" r="20" fill="#37474f" />
+  <text x="{{ tree.root.x }}" y="{{ tree.root.y }}" text-anchor="middle" dy="4" fill="#fff" font-size="9">{{ tree.root.label }}</text>
+  <title>{{ tree.root.full }}</title>
+  {% for leaf in tree.leaves %}
+  <circle cx="{{ leaf.x }}" cy="{{ leaf.y }}" r="10" fill="#2e7d32" />
+  <text x="{{ leaf.x }}" y="{{ leaf.y }}" text-anchor="middle" dy="24" font-size="8">{{ leaf.label }}</text>
+  <title>{{ leaf.full }}</title>
+  {% endfor %}
+  {% endfor %}
+</svg>
+{% elif not gateway_error %}
+<p class="text-muted">{% trans "No online boards and no cross-domain consent to show yet." %}</p>
+{% endif %}
+{% endblock %}

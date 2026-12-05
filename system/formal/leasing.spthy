@@ -1,0 +1,171 @@
+theory FederatedLeasing
+begin
+
+builtins: signing
+
+/*
+ * Symbolic model of the provider-side authorization path in
+ * LeasingRegistry._authorizeLeaseRequest/_authorizeGatewayChecks (Eq. 2 in
+ * paper/main-8pages.tex).  This is intentionally separate from onboarding:
+ * the provider evaluates its own current relation, board consent, and device
+ * binding locally; it does not depend on a remote mirror becoming fresh.
+ *
+ * Scope: an accepted request has an authentic consumer-domain signature and
+ * passes the local predicates.  Expiry, lease availability/holder transitions,
+ * and the Gateway-only remote onboarding RPC are out of scope; they are
+ * orthogonal guards in the Solidity entry point, not substitutes for the
+ * local board-consent check modeled here.
+ */
+
+// ---------------- Long-term keys and remote request ----------------
+rule GenDomainKey:
+  [ Fr(~sk) ]
+  --[ DomainKeyGen($Domain, ~sk) ]->
+  [ !DomainKey($Domain, ~sk), !PkDomain($Domain, pk(~sk)), Out(pk(~sk)) ]
+
+rule RegisterTrustedConsumer:
+  [ !PkDomain($Consumer, pkConsumer) ]
+  --[ TrustedConsumerRegistered($Provider, $Consumer) ]->
+  [ !TrustedConsumer($Provider, $Consumer, pkConsumer) ]
+
+rule CompromiseDomain:
+  [ !DomainKey($Domain, sk) ]
+  --[ Compromised($Domain) ]->
+  [ Out(sk) ]
+
+// A legitimate consumer-domain request. The nonce is fresh, as required by
+// FederatedLeaseRequest; nonce-reservation/replay is a separate contract guard.
+rule EmitFederatedLeaseRequest:
+  [ !DomainKey($Consumer, sk), Fr(~nonce) ]
+  --[ LeaseRequestSigned($Consumer, $Provider, $Board, $Device, ~nonce) ]->
+  [ Out(<'LeaseRequest', $Consumer, $Provider, $Board, $Device, ~nonce,
+         sign(<'LeaseRequest', $Consumer, $Provider, $Board, $Device, ~nonce>, sk)>) ]
+
+// ---------------- Provider-local authorization state ----------------
+// Each mapping entry is one linear inactive/active slot. This admits a genuine
+// re-declaration after withdrawal without admitting two simultaneous active
+// copies of the same on-chain entry.
+rule InitProviderRelation:
+  [ ]
+  --[ ProviderRelationInit($Provider, $Consumer) ]->
+  [ ProviderRelationState($Provider, $Consumer, 'inactive') ]
+
+rule DeclareProviderRelation:
+  [ ProviderRelationState($Provider, $Consumer, 'inactive') ]
+  --[ ProviderRelationDeclared($Provider, $Consumer) ]->
+  [ ProviderRelationState($Provider, $Consumer, 'active') ]
+
+rule RevokeProviderRelation:
+  [ ProviderRelationState($Provider, $Consumer, 'active') ]
+  --[ ProviderRelationRevoked($Provider, $Consumer) ]->
+  [ ProviderRelationState($Provider, $Consumer, 'inactive') ]
+
+// The board's direct local declaration and unilateral withdrawal. In the
+// implementation these are calls made by msg.sender == board; the board key
+// here represents that local authority rather than a relayed authorization.
+rule InitBoardConsent:
+  [ ]
+  --[ BoardConsentInit($Provider, $Board, $Consumer, $Device) ]->
+  [ BoardConsentState($Provider, $Board, $Consumer, $Device, 'inactive') ]
+
+rule DeclareBoardConsent:
+  [ !DomainKey($Board, sk),
+    BoardConsentState($Provider, $Board, $Consumer, $Device, 'inactive') ]
+  --[ BoardConsentDeclared($Provider, $Board, $Consumer, $Device) ]->
+  [ BoardConsentState($Provider, $Board, $Consumer, $Device, 'active') ]
+
+rule RevokeBoardConsent:
+  [ BoardConsentState($Provider, $Board, $Consumer, $Device, 'active') ]
+  --[ BoardConsentRevoked($Provider, $Board, $Consumer, $Device) ]->
+  [ BoardConsentState($Provider, $Board, $Consumer, $Device, 'inactive') ]
+
+// This abstracts a device record whose identity binding and onboarding status
+// are currently valid at the provider. It is persistent because a successful
+// authorization does not itself revoke or rebind the device.
+rule ApproveBoundDevice:
+  [ ]
+  --[ DeviceApproved($Provider, $Board, $Device) ]->
+  [ !ApprovedBoundDevice($Provider, $Board, $Device) ]
+
+// ---------------- Federated lease authorization ----------------
+// The signature gate and the local state transition are split only to make the
+// two independent proof obligations explicit. `VerifiedLeaseRequest` is linear
+// and can be consumed by one authorization only. This over-approximates timing
+// (a verified request may wait before local evaluation), but not authority: the
+// apply rule still reads all current local predicates, so it is conservative
+// for withdrawal safety.
+rule VerifyFederatedLeaseRequest:
+  [ !TrustedConsumer($Provider, $Consumer, pkConsumer),
+    In(<'LeaseRequest', $Consumer, $Provider, $Board, $Device, nonce, sig>) ]
+  --[ Eq(verify(sig,
+                <'LeaseRequest', $Consumer, $Provider, $Board, $Device, nonce>,
+                pkConsumer), true),
+      LeaseRequestVerified($Provider, $Consumer, $Board, $Device, nonce) ]->
+  [ VerifiedLeaseRequest($Provider, $Consumer, $Board, $Device, nonce) ]
+
+rule AuthorizeFederatedLease:
+  [ VerifiedLeaseRequest($Provider, $Consumer, $Board, $Device, nonce) [no_precomp],
+    ProviderRelationState($Provider, $Consumer, 'active') [no_precomp],
+    BoardConsentState($Provider, $Board, $Consumer, $Device, 'active') [no_precomp],
+    !ApprovedBoundDevice($Provider, $Board, $Device) ]
+  --[ LeaseAuthorized($Provider, $Consumer, $Board, $Device, nonce) ]->
+  [ ProviderRelationState($Provider, $Consumer, 'active'),
+    BoardConsentState($Provider, $Board, $Consumer, $Device, 'active') ]
+
+// ---------------- Restrictions ----------------
+restriction Equality:
+  "All x y #i. Eq(x,y) @ #i ==> x = y"
+
+// Exactly one storage slot exists for each logical mapping key.
+restriction UniqueProviderRelationInit:
+  "All provider consumer #i #j.
+     ProviderRelationInit(provider,consumer) @ #i &
+     ProviderRelationInit(provider,consumer) @ #j ==> #i = #j"
+
+restriction UniqueBoardConsentInit:
+  "All provider board consumer device #i #j.
+     BoardConsentInit(provider,board,consumer,device) @ #i &
+     BoardConsentInit(provider,board,consumer,device) @ #j ==> #i = #j"
+
+// ============================== LEMMAS ==============================
+
+lemma federated_lease_reachable:
+  exists-trace
+  "Ex provider consumer board device nonce #i.
+     LeaseAuthorized(provider,consumer,board,device,nonce) @ #i"
+
+// P1 signature component: with an uncompromised consumer-domain key, the
+// authorization pipeline can only receive a request signed over this content.
+lemma lease_verification_requires_consumer_signature:
+  "All provider consumer board device nonce #i.
+     LeaseRequestVerified(provider,consumer,board,device,nonce) @ #i
+     ==> (Ex #j. LeaseRequestSigned(consumer,provider,board,device,nonce) @ #j & #j < #i)
+         | (Ex #k. Compromised(consumer) @ #k)"
+
+// Every accepted lease consumes a request admitted by that signature gate.
+lemma lease_authorization_requires_verified_request:
+  "All provider consumer board device nonce #i.
+     LeaseAuthorized(provider,consumer,board,device,nonce) @ #i
+     ==> (Ex #j. LeaseRequestVerified(provider,consumer,board,device,nonce) @ #j & #j < #i)"
+
+// P3, local scope: a post-withdrawal lease can occur only after a new local
+// declaration has reactivated the same slot. This deliberately makes no claim
+// about already-created leases or remote mirror propagation.
+lemma local_board_withdrawal_blocks_future_leases [use_induction]:
+  "All provider consumer board device nonce #i #j.
+     BoardConsentRevoked(provider,board,consumer,device) @ #i &
+     LeaseAuthorized(provider,consumer,board,device,nonce) @ #j
+     ==> not (#i < #j)
+         | (Ex #k. BoardConsentDeclared(provider,board,consumer,device) @ #k
+                   & #i < #k & #k < #j)"
+
+// The provider relation is equally local and unilateral.
+lemma local_relation_withdrawal_blocks_future_leases [use_induction]:
+  "All provider consumer board device nonce #i #j.
+     ProviderRelationRevoked(provider,consumer) @ #i &
+     LeaseAuthorized(provider,consumer,board,device,nonce) @ #j
+     ==> not (#i < #j)
+         | (Ex #k. ProviderRelationDeclared(provider,consumer) @ #k
+                   & #i < #k & #k < #j)"
+
+end

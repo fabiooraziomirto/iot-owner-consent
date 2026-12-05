@@ -1,0 +1,1 @@
+{"kind": "kill_restart", "rep": 28, "status": "ok", "killed_after_s": 1.601585865020752, "imported_at_kill": 39, "kill_target": 39, "converged": true, "converge_s": 4.023866415023804, "relay_events": {"imported": 51, "terminal": 39}, "orphans_after": 0}

@@ -1,0 +1,29 @@
+Linux rasp 5.10.17-v7l+ #1 SMP Wed Jul 14 14:25:46 UTC 2021 armv7l GNU/Linux
+---
+PRETTY_NAME="Raspbian GNU/Linux 9 (stretch)"
+NAME="Raspbian GNU/Linux"
+VERSION_ID="9"
+VERSION="9 (stretch)"
+---
+systemd 232
+---
+1.98.2
+---
+gcc (Raspbian 6.3.0-18+rpi1+deb9u1) 6.3.0 20170516
+cmake version 3.16.8
+---
+uv 0.13.13 (armv7-unknown-linux-gnueabihf)
+Python 3.12.16
+---
+Model		: Raspberry Pi 4 Model B Rev 1.5
+Revision	: c03115
+MemTotal:        3918488 kB
+---
+Name: iotronic-lightningrod
+Version: 0.4.17
+---
+-rw-r--r-- 1 me me 1392 Dec  5 09:26 /home/me/build-coincurve/patches.diff
+-rw-r--r-- 1 me me 277 Dec  5 08:39 /home/me/req-pi.txt
+-rw-r--r-- 1 me me 212 Dec  5 09:41 /home/me/req-agent.txt
+-rw-r--r-- 1 me me 6209 Dec  5 09:46 /home/me/pi_isolation_setup.sh
+-rw-r--r-- 1 me me 1662 Dec  5 09:26 /home/me/build-coincurve/build.sh

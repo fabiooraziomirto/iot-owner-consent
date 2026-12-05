@@ -1,0 +1,30 @@
+package  vm(host)  board
+aiohappyeyeballs 2.6.1 2.7.1
+annotated-types 0.7.0 0.8.0
+attrs 25.4.0 26.1.0
+bitarray 3.11.0 3.12.5
+certifi 2026.1.4 2026.11.20
+charset-normalizer 3.4.4 3.5.3
+cytoolz 1.1.0 1.2.0
+hatchling - 1.33.0
+idna 3.11 3.21
+multidict 6.7.1 6.9.1
+packaging 26.0 26.4
+pathspec 1.0.4 1.1.1
+pluggy 1.6.0 1.7.0
+propcache 0.4.1 0.5.4
+pycparser 3.0 3.12
+pyunormalize 17.0.0 18.0.0
+regex 2026.1.15 2026.12.2
+scikit-build-core - 1.1.2
+setuptools - 84.2.1
+tomlkit 0.15.2 0.15.3
+toolz - 1.2.0
+trove-classifiers - 2026.9.21.13
+types-requests 2.33.0.20260906 2.33.0.20261030
+typing-extensions 4.15.0 4.16.0
+typing-inspection 0.4.2 0.4.5
+urllib3 2.6.3 2.8.0
+yarl 1.22.0 1.25.1
+
+identical: 23 of 50 board packages

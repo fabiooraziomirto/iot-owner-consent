@@ -1,0 +1,39 @@
+services:
+  bootstrap-lr-01: &board
+    build:
+      context: ../..
+      dockerfile: s4t-bootstrap-lr/Dockerfile
+    image: s4t-bootstrap-lr:local
+    container_name: bootstrap-lr-01
+    privileged: true
+    restart: unless-stopped
+    environment: &env
+      BOOTSTRAP_STATE: /var/lib/iotronic/bootstrap
+      BOOTSTRAP_RPC_URL: http://hardhat-node:8545
+      BOOTSTRAP_REGISTRY_ADDRESS: ${BOOTSTRAP_REGISTRY_ADDRESS:?Run start.sh}
+      BOOTSTRAP_PROVIDER_ADDRESS: 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC
+      BOOTSTRAP_FAUCET_PRIVATE_KEY: 0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80
+      BOOTSTRAP_REGISTRY_ABI: '${BOOTSTRAP_REGISTRY_ABI}'
+      LR_CONFIG_URL: http://127.0.0.1:1474/config
+    volumes:
+      - bootstrap_lr_01:/var/lib/iotronic
+      - bootstrap_lr_01_conf:/etc/iotronic
+      - bootstrap_lr_01_nginx:/etc/nginx
+    networks: [provider, bridge]
+  bootstrap-lr-02:
+    <<: *board
+    container_name: bootstrap-lr-02
+    volumes:
+      - bootstrap_lr_02:/var/lib/iotronic
+      - bootstrap_lr_02_conf:/etc/iotronic
+      - bootstrap_lr_02_nginx:/etc/nginx
+networks:
+  provider: {name: stack4things_dockercompose_deployment_s4t, external: true}
+  bridge: {name: s4t-bridge-domain-a, external: true}
+volumes:
+  bootstrap_lr_01: {}
+  bootstrap_lr_01_conf: {}
+  bootstrap_lr_01_nginx: {}
+  bootstrap_lr_02: {}
+  bootstrap_lr_02_conf: {}
+  bootstrap_lr_02_nginx: {}

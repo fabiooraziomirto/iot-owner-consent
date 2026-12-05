@@ -1,0 +1,4 @@
+{
+ "rpc_block_number": "{\"n\": 100, \"median_ms\": 49.018550000255345, \"p95_ms\": 50.518580000243674, \"min_ms\": 45.45108699949196, \"max_ms\": 93.50390200052061}",
+ "icmp": "20 packets transmitted, 20 received, 0% packet loss, time 19027ms\nrtt min/avg/max/mdev = 40.374/41.048/41.890/0.488 ms"
+}

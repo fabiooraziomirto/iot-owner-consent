@@ -1,0 +1,6 @@
+{
+  "device_id": "device-a-01",
+  "rpc_url": "http://hardhat-node:8545",
+  "onboarding_trust_address": "0x0000000000000000000000000000000000000000",
+  "faucet_private_key": null
+}

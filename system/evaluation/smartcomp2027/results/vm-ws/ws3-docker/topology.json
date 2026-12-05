@@ -1,0 +1,67 @@
+{
+ "nodes": {
+  "S": {
+   "fed": "10.231.0.11",
+   "mon": "10.232.0.11",
+   "agent": "http://10.232.0.11:9100"
+  },
+  "P": {
+   "fed": "10.231.0.12",
+   "mon": "10.232.0.12",
+   "agent": "http://10.232.0.12:9100"
+  },
+  "D": {
+   "fed": "10.231.0.13",
+   "mon": "10.232.0.13",
+   "agent": "http://10.232.0.13:9100"
+  }
+ },
+ "traffic": {
+  "S": "mon",
+  "P": "fed",
+  "S->P": "fed"
+ },
+ "image": "s4t-ws3-base:2",
+ "mounts": [
+  "/home/ubuntu/smartcomp2027"
+ ],
+ "python": "/home/ubuntu/smartcomp2027/.venv/bin/python",
+ "netem": {
+  "rtt_ms": 0.0,
+  "jitter_ms": 0.0,
+  "loss_pct": 0.0,
+  "qdisc": {
+   "S": "qdisc noqueue 0: root refcnt 2",
+   "P": "qdisc noqueue 0: root refcnt 2",
+   "D": "qdisc noqueue 0: root refcnt 2"
+  }
+ },
+ "besu": {
+  "period_s": 2,
+  "image": "hyperledger/besu:24.12.2",
+  "domains": {
+   "S": {
+    "http": "http://10.241.0.11:8545",
+    "ws": "ws://10.241.0.11:8546",
+    "validators": [
+     "0x0504b2b0069e7eb91458499d57175f8298e2d390",
+     "0x1a32d1d6576e15e116b4849fcc5408133dae0392",
+     "0xb479295a6bc0241c816dabeaa4c634a94dc340a8",
+     "0xb4ef04d01c6a1c5641aea67aec6b885a0dc08cb4"
+    ],
+    "peers": 3
+   },
+   "P": {
+    "http": "http://10.242.0.11:8545",
+    "ws": "ws://10.242.0.11:8546",
+    "validators": [
+     "0x0ec0f7cff009dccc3f5d8a22c2e5418593238f03",
+     "0x8b9a2e5bf79352d6dca18247c455bf04f0041b9c",
+     "0x8d531f2fbd92e8f2bcc41a5688bbe57f87411e4c",
+     "0xfa71b2593e52de08757cd94f463ec160bcb34b67"
+    ],
+    "peers": 3
+   }
+  }
+ }
+}

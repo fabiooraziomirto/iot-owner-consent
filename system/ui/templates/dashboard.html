@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>S4T Trust HPC Dashboard</h1>
+
+<div id="error-container">
+    {% if error_message %}
+    <div class="error">{{ error_message }}</div>
+    {% endif %}
+</div>
+
+<h2>Boards registered by Lighting-rod</h2>
+<p>Registration in IoTronic enables LR management. The on-chain <em>Approved</em> status instead enables leasing in the current domain; it does not create a second LR connection.</p>
+<table id="boards-table">
+    <thead>
+        <tr>
+            <th>Ready</th>
+            <th>Device ID</th>
+            <th>IoTronic</th>
+            <th>On-chain</th>
+            <th>Lightning-rod</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for board in boards %}
+        <tr>
+            <td>{{ "Yes" if board.readyToConnect else "No" }}</td>
+            <td>{{ board.deviceId }}</td>
+            <td>{{ board.status }}</td>
+            <td>{{ board.onboardingStatus }}</td>
+            <td>{{ board.lrVersion | default("N/A") }}</td>
+            <td>
+                {% if board.status == "online" and board.onboardingStatus not in ["Pending", "Approved"] %}
+                <form action="/boards/{{ board.deviceId | urlencode }}/onboard" method="POST">
+                    <button type="submit">Start onboarding</button>
+                </form>
+                {% elif board.readyToConnect %}
+                Ready for local leasing
+                {% else %}
+                —
+                {% endif %}
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6">No board detected by IoTronic.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h2>Onboarding Requests</h2>
+<table id="requests-table">
+    <thead>
+        <tr>
+            <th>Status</th>
+            <th>Device ID</th>
+            <th>Owner Address</th>
+            <th>Request ID</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for req in requests %}
+        <tr>
+            <td>{{ req.status }}</td>
+            <td>{{ req.deviceId | default('N/A') }}</td>
+            <td>{{ req.owner | default('N/A') }}</td>
+            <td>{{ req.requestId | default('N/A') }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="4">No requests found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h2>Manual request (advanced)</h2>
+<form action="/request" method="POST">
+    <div class="form-group">
+        <label for="device_id">Device ID</label>
+        <input type="text" id="device_id" name="device_id" required>
+    </div>
+    <div class="form-group">
+        <label for="owner_address">Owner Address</label>
+        <input type="text" id="owner_address" name="owner_address" required>
+    </div>
+    <button type="submit">Submit Request</button>
+</form>
+
+<a href="http://localhost:8025" target="_blank" class="mail-link">Open Mailpit (View Emails)</a>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/app.js"></script>
+{% endblock %}

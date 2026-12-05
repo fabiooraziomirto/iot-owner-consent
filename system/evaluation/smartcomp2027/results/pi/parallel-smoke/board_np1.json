@@ -1,0 +1,39 @@
+{
+ "np": 1,
+ "trials": [
+  {
+   "mode": "seq",
+   "errors": [],
+   "n_ok": 1,
+   "submit_all_ms": 115.39949699999852,
+   "receipts_all_ms": 164.80896199936979
+  },
+  {
+   "mode": "par",
+   "errors": [],
+   "n_ok": 1,
+   "submit_all_ms": 157.8365429995756,
+   "receipts_all_ms": 207.2113599997465
+  },
+  {
+   "mode": "par",
+   "errors": [],
+   "n_ok": 1,
+   "submit_all_ms": 114.5745359999637,
+   "receipts_all_ms": 164.97747799985518
+  },
+  {
+   "mode": "seq",
+   "errors": [],
+   "n_ok": 1,
+   "submit_all_ms": 115.52466299963271,
+   "receipts_all_ms": 165.13901599955716
+  }
+ ],
+ "cgroup_cpu_max": null,
+ "cgroup_mem_max": null,
+ "board": "0xb45f5AC62a8A36e715921ec3aD16797f839FE905",
+ "memory_peak_bytes": null,
+ "maxrss_kb_worker": 44972,
+ "maxrss_kb_agent": 46556
+}

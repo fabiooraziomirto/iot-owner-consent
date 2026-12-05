@@ -1,0 +1,118 @@
+{
+ "configs": [
+  [
+   50,
+   5,
+   0
+  ]
+ ],
+ "grid": [
+  {
+   "O": 0,
+   "B": 10,
+   "R": 1,
+   "K": 4
+  },
+  {
+   "O": 0,
+   "B": 10,
+   "R": 10,
+   "K": 24
+  },
+  {
+   "O": 30,
+   "B": 10,
+   "R": 1,
+   "K": 4
+  },
+  {
+   "O": 30,
+   "B": 10,
+   "R": 10,
+   "K": 24
+  }
+ ],
+ "reps": 10,
+ "seed": 20261120,
+ "driver": "campaigns/revocation_v3.py",
+ "commit": "cd2b612f5ac42b4562becc3211262418fb37b0bb",
+ "topology": {
+  "nodes": {
+   "S": {
+    "fed": "10.231.0.11",
+    "mon": "10.232.0.11",
+    "agent": "http://10.232.0.11:9100"
+   },
+   "P": {
+    "fed": "10.231.0.12",
+    "mon": "10.232.0.12",
+    "agent": "http://10.232.0.12:9100"
+   },
+   "D": {
+    "fed": "10.231.0.13",
+    "mon": "10.232.0.13",
+    "agent": "http://10.232.0.13:9100"
+   }
+  },
+  "traffic": {
+   "S": "mon",
+   "P": "fed",
+   "S->P": "fed"
+  },
+  "image": "s4t-ws3-base:2",
+  "mounts": [
+   "/home/ubuntu/smartcomp2027"
+  ],
+  "python": "/home/ubuntu/smartcomp2027/.venv/bin/python",
+  "netem": {
+   "rtt_ms": 0.0,
+   "jitter_ms": 0,
+   "loss_pct": 0,
+   "qdisc": {
+    "S": "qdisc noqueue 0: root refcnt 2",
+    "P": "qdisc noqueue 0: root refcnt 2",
+    "D": "qdisc noqueue 0: root refcnt 2"
+   }
+  },
+  "besu": {
+   "period_s": 2,
+   "image": "hyperledger/besu:24.12.2",
+   "domains": {
+    "S": {
+     "http": "http://10.241.0.11:8545",
+     "ws": "ws://10.241.0.11:8546",
+     "validators": [
+      "0x06245498902c182c00e7b0079d02038be86e1870",
+      "0x93338fe635210e25ebfb8c4899cc13f325791c53",
+      "0xc2b1bf08ddc5cbb5fbf630a35112a4de93c63a31",
+      "0xd3ed0fb7a858250dd17a75a54706ed94bb8fd6bf"
+     ],
+     "peers": 3
+    },
+    "P": {
+     "http": "http://10.242.0.11:8545",
+     "ws": "ws://10.242.0.11:8546",
+     "validators": [
+      "0x30fc832eae2e43ce48c1d8924c8e578e926137c1",
+      "0x9ce77656c7bb311bbb479fb9a60342a628c20fb6",
+      "0xa93c572ba925080257d8e9b16110253ae0f20284",
+      "0xfcfff8f4927b4242c674dd2fd7e9d3570ba7135f"
+     ],
+     "peers": 3
+    },
+    "L": {
+     "http": "http://10.243.0.11:8545",
+     "ws": "ws://10.243.0.11:8546",
+     "validators": [
+      "0x0d81eec30c8df650c97a85a832712b26c513d911",
+      "0x36cb37dcadaf06ab99a30d48725c0a8a91d77e74",
+      "0x55986a7854030a6e9cba44a31d9673abf1c15312",
+      "0xe78b11665ae0732d6490fb70d403287a0ddb9964"
+     ],
+     "peers": 3
+    }
+   }
+  }
+ },
+ "started_utc": 1795096409.0056345
+}

@@ -1,0 +1,3 @@
+scenario,variant,esito_atteso,esito_osservato,dettaglio,timestamp_utc
+"06_stale_policy_hash_or_version","via Gateway","rigetto applicativo","pass","403 {""detail"":""Policy hash/version is not authorized""}","2026-09-12T19:28:18Z"
+"06_stale_policy_hash_or_version","bypass Gateway","rigetto on-chain","pass","{""outcome"":""rejected"",""reason"":""execution reverted: \""Policy is not active\""""}","2026-09-12T19:28:18Z"

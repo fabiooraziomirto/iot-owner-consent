@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+web3
+eth-account
+pydantic-settings
+pytest
+httpx

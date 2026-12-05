@@ -1,0 +1,5 @@
+{"netem": [0, 0, 0], "latency_rc": 0, "err": ""}
+{"netem": [20, 2, 0], "latency_rc": 0, "err": ""}
+{"netem": [50, 5, 0], "latency_rc": 0, "err": ""}
+{"netem": [100, 10, 0], "latency_rc": 0, "err": ""}
+{"netem": [50, 5, 1], "latency_rc": 0, "err": ""}

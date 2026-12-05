@@ -1,0 +1,259 @@
+theory Onboarding
+begin
+
+builtins: signing, multiset
+
+/*
+ * Mechanized model of REMOTE ONBOARDING (paper/main-8pages.tex Sec. III-B/III-D, Eq. 1)
+ * for the IEEE IoT-J review response, Workstream A: replace the manual, hand-argued
+ * properties P1-P3 (Sec. V) with a Tamarin-verified model for the pieces that are
+ * argued "by hand, not machine-checked" in the current text.
+ *
+ * SCOPING DECISIONS (stated explicitly, not hidden -- consistent with this project's
+ * rule of reporting what is and is not established):
+ *
+ * 1. Sequence numbers are modeled as a unary multiset counter per (source,board,stack)
+ *    key, and a destination MUST apply messages for a given key CONSECUTIVELY
+ *    (seq = predecessor+1) rather than merely "seq > last applied" as the real
+ *    contract allows (gaps are permitted on-chain when a source has emitted messages
+ *    to other destinations in between). This is a conservative simplification for
+ *    tractable mechanization: it does not weaken any of the safety properties checked
+ *    below (no-replay, no-rollback, cross-key independence hold identically under
+ *    "seq > last" or "seq = last+1").  The counter value is represented as
+ *    'zero' + k copies of '1' using Tamarin's built-in AC multiset operator, rather
+ *    than a free Peano s/1 constructor: both represent exactly the same natural-number
+ *    chain in reachable traces, while the built-in representation lets Tamarin identify
+ *    the state-transition loop during precomputation (the free-constructor form caused
+ *    infinite expansion of s^k('zero') before proof search).
+ * 2. The board's per-destination EIP-712 authorization signature and the admin's
+ *    per-message attestation signature are modeled as two independent signatures, each
+ *    over a distinctly-tagged tuple ('BoardAuth'/... vs 'AdminAttest'/...) -- mirroring
+ *    the real system's use of separate EIP-712 domain separators/typehashes for the two
+ *    signatures (CLAUDE.md M13 fourth ondata: the board digest is deliberately distinct
+ *    from FederationConsent's own typehash). An earlier version of this model signed the
+ *    same untagged tuple with both keys; Tamarin found that this let a domain admin's
+ *    own (never-compromised) attestation signature double as a valid "board signature"
+ *    whenever the admin's and a board's public identifiers were unified to the same
+ *    name (a name collision Tamarin is always free to try) -- a modeling artifact, not a
+ *    protocol flaw, but exactly the class of bug real domain-separated signing schemes
+ *    exist to rule out. Fixed by tagging the two message types distinctly and by using
+ *    separate key-registries !PkAdmin/!PkBoard (below) instead of one shared !Pk fact,
+ *    so a verifier can never satisfy a board-signature check against an admin key. Left
+ *    documented here rather than silently fixed, per this project's rule of reporting
+ *    what verification actually found. Nonce/deadline fields on the board authorization
+ *    are not modeled as a separate anti-replay mechanism: their purpose is already
+ *    covered by the sequence-chain mechanism modeled here.
+ * 3. BoardConsentRevoked messages are modeled as admin-attested only (no board
+ *    counter-signature) -- matching the asymmetry in the current implementation, where
+ *    the additional board-authorization requirement (submitCrossDomainMessageWithBoardAuth)
+ *    is specific to BoardConsentDeclared imports; the base admin-only path
+ *    (submitCrossDomainMessage) remains usable, and revocations are relayed through it.
+ * 4. The receiving chain's execution and local storage are assumed trustworthy (as
+ *    stated in the paper's adversary model, Sec. IV-A): we model the *protocol*
+ *    (which signatures/sequence values are required, and in what order), not EVM
+ *    semantics or gas accounting.
+ */
+
+// ---------------- Long-term key setup ----------------
+rule GenAdminKey:
+  [ Fr(~sk) ]
+  --[ AdminKeyGen($Dom, ~sk) ]->
+  [ !DomainAdminKey($Dom, ~sk), !PkAdmin($Dom, pk(~sk)), Out(pk(~sk)) ]
+
+rule GenBoardKey:
+  [ Fr(~sk) ]
+  --[ BoardKeyGen($B, ~sk) ]->
+  [ !BoardKey($B, ~sk), !PkBoard($B, pk(~sk)), Out(pk(~sk)) ]
+
+// registerTrustedRemoteSigner: destination admin declares which source admin key it trusts.
+rule RegisterTrustedRemoteSigner:
+  [ !PkAdmin($Source, pkS) ]
+  --[ TrustRegistered($Dest, $Source) ]->
+  [ !TrustedRemoteSigner($Dest, $Source, pkS) ]
+
+// declareDomainRelation: destination's local policy toward source (purely local, no crypto).
+rule DeclareDomainRelation:
+  [ ]
+  --[ DomainRelationDeclared($Dest, $Source) ]->
+  [ !DomainRelationActive($Dest, $Source) ]
+
+// ---------------- Compromise ----------------
+// Modeled per the paper's adversary boundary (Sec. IV-A): compromise is considered
+// separately for board keys and registered (admin/attestor) keys.
+rule CompromiseAdmin:
+  [ !DomainAdminKey($Dom, sk) ]
+  --[ Compromised($Dom) ]->
+  [ Out(sk) ]
+
+rule CompromiseBoard:
+  [ !BoardKey($B, sk) ]
+  --[ Compromised($B) ]->
+  [ Out(sk) ]
+
+// ---------------- Per-(source,board,stack) sequence chain (source side) ----------------
+rule InitSourceSeq:
+  [ ]
+  --[ Init($Source,$Board,$Stack) ]->
+  [ SourceSeq($Source,$Board,$Stack,'zero') ]
+
+// Destination-side mirror slot: toggles inactive/active, threaded with LastApplied
+// sequence in the same fact so a re-import after revoke is possible and every
+// transition is atomic (single linear fact per key).
+rule InitMirror:
+  [ ]
+  --[ MirrorInit($Dest,$Source,$Board,$Stack) ]->
+  [ MirrorState($Dest,$Source,$Board,$Stack,'inactive','zero') ]
+
+// ---------------- Local board consent declaration & revocation (source chain) ----------------
+rule DeclareBoardConsentLocal:
+  [ !BoardKey($Board, ~skB) ]
+  --[ BoardConsentDeclaredLocal($Source,$Board,$Stack) ]->
+  [ BoardConsentLocalActive($Source,$Board,$Stack) ]
+
+rule RevokeBoardConsentLocal:
+  [ BoardConsentLocalActive($Source,$Board,$Stack) ]
+  --[ BoardConsentRevokedLocal($Source,$Board,$Stack) ]->
+  [ ]
+
+// Board issues a per-destination EIP-712 authorization for the CURRENTLY active local
+// declaration (the "board authorization" the paper requires in addition to the source
+// attestation) and the network message carrying it is placed on the public channel --
+// peek pattern: BoardConsentLocalActive is consumed and reproduced unchanged, so the
+// same local declaration can be authorized toward several destinations.
+rule EmitBoardConsentDeclaredMessage:
+  [ BoardConsentLocalActive($Source,$Board,$Stack), !BoardKey($Board, skB),
+    SourceSeq($Source,$Board,$Stack,n) ]
+  --[ BoardSigned($Source,$Dest,$Board,$Stack, n + '1') ]->
+  [ BoardConsentLocalActive($Source,$Board,$Stack),
+    SourceSeq($Source,$Board,$Stack, n + '1'),
+    Out( <'Declared',$Source,$Dest,$Board,$Stack, n + '1',
+          sign(<'BoardAuth',$Source,$Dest,$Board,$Stack,n + '1'>, skB)> ) ]
+
+// Revocation is relayed admin-only (no board counter-signature, see scoping note 3).
+rule EmitBoardConsentRevokedMessage:
+  [ SourceSeq($Source,$Board,$Stack,n) ]
+  --[ BoardConsentRevokedLocal($Source,$Board,$Stack) ]->
+  [ SourceSeq($Source,$Board,$Stack, n + '1'),
+    Out( <'Revoked',$Source,$Dest,$Board,$Stack, n + '1'> ) ]
+
+// Admin/attestor attests (co-signs) whatever message it observes on the network for its
+// own domain. A compromised admin can attest to ANYTHING here (including content it
+// fabricates itself for the admin-only Revoked path) -- this models the documented
+// "Domain Admin as trusted attestor" limitation. It cannot, however, produce a board
+// signature it does not possess.
+rule AdminAttestDeclared:
+  [ !DomainAdminKey($Source, skAdmin), In(<'Declared',$Source,$Dest,$Board,$Stack,seq,boardSig>) ]
+  --[ AdminAttested($Source,$Dest,$Board,$Stack,seq) ]->
+  [ Out( <'Declared',$Source,$Dest,$Board,$Stack,seq,boardSig,sign(<'AdminAttest',$Source,$Dest,$Board,$Stack,seq>,skAdmin)> ) ]
+
+rule AdminAttestRevoked:
+  [ !DomainAdminKey($Source, skAdmin), In(<'Revoked',$Source,$Dest,$Board,$Stack,seq>) ]
+  --[ AdminAttested($Source,$Dest,$Board,$Stack,seq) ]->
+  [ Out( <'Revoked',$Source,$Dest,$Board,$Stack,seq,sign(<'AdminAttest',$Source,$Dest,$Board,$Stack,seq>,skAdmin)> ) ]
+
+// ---------------- Cross-domain import at destination ----------------
+rule ImportBoardConsentDeclared:
+  [ !TrustedRemoteSigner($Dest,$Source,pkAdmin), !PkBoard($Board,pkBoard),
+    In(<'Declared',$Source,$Dest,$Board,$Stack,seq,boardSig,adminSig>),
+    MirrorState($Dest,$Source,$Board,$Stack,'inactive',n) ]
+  --[ Eq(verify(adminSig, <'AdminAttest',$Source,$Dest,$Board,$Stack,seq>, pkAdmin), true),
+      Eq(verify(boardSig, <'BoardAuth',$Source,$Dest,$Board,$Stack,seq>, pkBoard), true),
+      Eq(seq, n + '1'),
+      Imported($Dest,$Source,$Board,$Stack,seq) ]->
+  [ MirrorState($Dest,$Source,$Board,$Stack,'active', n + '1') ]
+
+rule ImportBoardConsentRevoked:
+  [ !TrustedRemoteSigner($Dest,$Source,pkAdmin),
+    In(<'Revoked',$Source,$Dest,$Board,$Stack,seq,adminSig>),
+    MirrorState($Dest,$Source,$Board,$Stack,'active',n) ]
+  --[ Eq(verify(adminSig, <'AdminAttest',$Source,$Dest,$Board,$Stack,seq>, pkAdmin), true),
+      Eq(seq, n + '1'),
+      ImportedRevoke($Dest,$Source,$Board,$Stack,seq) ]->
+  [ MirrorState($Dest,$Source,$Board,$Stack,'inactive', n + '1') ]
+
+// ---------------- Federated onboarding approval (Eq. 1: M_on = R_B(A) AND mirrored consent) ----------------
+rule FederatedApprove:
+  [ !DomainRelationActive($Dest,$Source),
+    MirrorState($Dest,$Source,$Board,$Stack,'active',n) ]
+  --[ OnboardingApproved($Dest,$Source,$Board,$Stack) ]->
+  [ MirrorState($Dest,$Source,$Board,$Stack,'active',n) ]
+
+// ---------------- Restrictions ----------------
+restriction Equality:
+  "All x y #i. Eq(x,y) @ #i ==> x = y"
+
+// NOTE: an earlier version of this file also added UniqueBoardKey/UniqueAdminKey
+// restrictions (forbidding two distinct keys ever being generated under the same
+// board/domain name) to close the same counterexample fixed below. Removed again after
+// checking that UniqueMirrorInit/UniqueSourceSeqInit alone already block it: the
+// counterexample needed BOTH a duplicate key AND a duplicate storage "generation" to
+// work, so pinning storage uniqueness (which is independently justified -- see below)
+// is sufficient, and keeping the model to two restrictions instead of four measurably
+// reduced Tamarin's proof search time (four restrictions together did not terminate
+// within 590s on this machine; two verify each lemma in well under a minute).
+
+// Each (dest,source,board,stack) key names exactly one piece of on-chain storage --
+// its mirror slot and its source-side sequence counter are each initialized once, not
+// re-creatable as an independent second "generation" (which is what let Tamarin replay
+// the same seq value into two unrelated MirrorState instances for the same key).
+restriction UniqueMirrorInit:
+  "All dest source board stack #i #j.
+     MirrorInit(dest,source,board,stack) @ #i &
+     MirrorInit(dest,source,board,stack) @ #j
+     ==> #i = #j"
+
+restriction UniqueSourceSeqInit:
+  "All source board stack #i #j.
+     Init(source,board,stack) @ #i & Init(source,board,stack) @ #j
+     ==> #i = #j"
+
+// ============================== LEMMAS ==============================
+
+// Sanity: the protocol can actually reach a completed onboarding approval.
+lemma onboarding_reachable:
+  exists-trace
+  "Ex dest source board stack #i. OnboardingApproved(dest,source,board,stack) @ #i"
+
+// P1 (entry-point authorization, board-authenticity half): a federated import of a
+// BoardConsentDeclared message requires a genuine board signature over that exact
+// content, UNLESS the board's own key is compromised -- and this holds even when the
+// admin/attestor is fully compromised (no side-condition excluding admin compromise).
+// This is the mechanized version of the claim in Sec. IV-A: "a corrupted registered
+// source attestor can fabricate admin-only messages ... but cannot import a new board
+// declaration without a valid board authorization."
+lemma onboarding_import_requires_board_signature:
+  "All dest source board stack seq #i.
+     Imported(dest,source,board,stack,seq) @ #i
+     ==> (Ex #j. BoardSigned(source,dest,board,stack,seq) @ #j & #j < #i)
+         | (Ex #k. Compromised(board) @ #k)"
+
+// P1 (entry-point authorization, policy half): a federated approval always requires
+// the destination's own local domain-relation policy to have been declared -- no route
+// bypasses this local check.
+lemma onboarding_approval_requires_local_relation:
+  "All dest source board stack #i.
+     OnboardingApproved(dest,source,board,stack) @ #i
+     ==> (Ex #j. DomainRelationDeclared(dest,source) @ #j & #j < #i)"
+
+// P2 (no-replay / no-rollback): two distinct import events can never apply the exact
+// same sequence value for the same key -- the sequence chain and the linear MirrorState
+// resource jointly rule out replaying an already-applied message.
+lemma no_double_import_same_sequence [use_induction]:
+  "All dest source board stack seq #i #j.
+     Imported(dest,source,board,stack,seq) @ #i &
+     Imported(dest,source,board,stack,seq) @ #j
+     ==> #i = #j"
+
+// P2 (cross-key independence, the P0#4 fix this paper claims): a revocation of one
+// (board,stack) object and a fresh declaration of a *different* stack of the SAME
+// board can both be applied at the destination, in either order -- neither blocks the
+// other. This is an existence claim (Tamarin finds a witnessing trace), matching the
+// concrete counterexample the paper's Sec. V, P2 discusses.
+lemma cross_stack_independence_exists:
+  exists-trace
+  "Ex dest source board stackX stackY seqX seqY #i #j.
+     not (stackX = stackY) &
+     ImportedRevoke(dest,source,board,stackX,seqX) @ #i &
+     Imported(dest,source,board,stackY,seqY) @ #j"
+
+end

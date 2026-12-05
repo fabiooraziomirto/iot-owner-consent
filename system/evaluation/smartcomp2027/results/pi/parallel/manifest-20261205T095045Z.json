@@ -1,0 +1,28 @@
+{
+ "what": "Protocol PI P2: physical-board parallel submission",
+ "np": [
+  1,
+  2,
+  5,
+  10,
+  20
+ ],
+ "reps": 30,
+ "seed": 20261205,
+ "bind": "TESTBED-IOTRONIC-HOST",
+ "board": "me@TESTBED-BOARD-HOST",
+ "started_utc": "20261205T095045Z",
+ "host": "TESTBED-HOST",
+ "loadavg_start": [
+  30.07080078125,
+  30.080078125,
+  31.26806640625
+ ],
+ "code_sha256_host": {
+  "board_parallel.py": "dc4243aab3ada1a545a4fc3a7a9d3c39bb83ca64b4179a36b63d47a2104cbf8a",
+  "board_parallel_pi.py": "8299e83a47f66fd939d9d580295a2065cfebcb778762cca5b554f72d1973e60d",
+  "agent.py": "c80b633504b02d9516790731bacbef3868dd61637565359df6da57f2a0b72af9",
+  "lr_plugin_consent_via_agent.py": "e8320534cb0ba5afda3d4bd2702c7a772eca928d131d3f119005a1df9eee72b3"
+ },
+ "code_sha256_board": "dc4243aab3ada1a545a4fc3a7a9d3c39bb83ca64b4179a36b63d47a2104cbf8a  campaigns/board_parallel.py\nc80b633504b02d9516790731bacbef3868dd61637565359df6da57f2a0b72af9  workspace/board_agent/agent.py\ne8320534cb0ba5afda3d4bd2702c7a772eca928d131d3f119005a1df9eee72b3  workspace/board_agent/lr_plugin_consent_via_agent.py\n"
+}

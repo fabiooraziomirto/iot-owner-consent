@@ -1,0 +1,34 @@
+bootstrap-lr-01 c3e7674d2748 Up 5 weeks
+bootstrap-lr-02 c3e7674d2748 Up 5 weeks
+bootstrap-lr-c-01 s4t-bootstrap-lr:local Up 5 weeks
+crossbar crossbario/crossbar Up 5 weeks
+crossbar-domain-b crossbario/crossbar Up 5 weeks
+crossbar-domain-c crossbario/crossbar Up 5 weeks
+iotronic-conductor mdslab/iotronic-conductor:latest Up 5 weeks (healthy)
+iotronic-conductor-domain-b mdslab/iotronic-conductor:latest Up 5 weeks (healthy)
+iotronic-conductor-domain-c mdslab/iotronic-conductor:latest Up 5 weeks (healthy)
+iotronic-db mariadb:focal Up 5 weeks (healthy)
+iotronic-db-domain-b mariadb:focal Up 5 weeks (healthy)
+iotronic-db-domain-c mariadb:focal Up 5 weeks (healthy)
+iotronic-ui s4t-iotronic-ui:local Up 5 weeks
+iotronic-ui-domain-b mdslab/iotronic-ui:latest Up 5 weeks
+iotronic-ui-domain-c mdslab/iotronic-ui:latest Up 5 weeks
+iotronic-wagent mdslab/iotronic-wagent:latest Up 5 weeks
+iotronic-wagent-domain-b mdslab/iotronic-wagent:latest Up 5 weeks
+iotronic-wagent-domain-c mdslab/iotronic-wagent:latest Up 5 weeks
+iotronic-wstun mdslab/iotronic-wstun:latest Up 5 weeks
+iotronic-wstun-domain-b mdslab/iotronic-wstun:latest Up 5 weeks
+iotronic-wstun-domain-c mdslab/iotronic-wstun:latest Up 5 weeks
+keystone mdslab/iotronic-keystone Up 5 weeks (healthy)
+keystone-domain-b mdslab/iotronic-keystone Up 5 weeks (healthy)
+keystone-domain-c mdslab/iotronic-keystone Up 5 weeks (healthy)
+lightning-rod mdslab/lrod Up 5 weeks
+lightning-rod-domain-b mdslab/lrod Up 5 weeks
+lightning-rod-domain-c mdslab/lrod Up 5 weeks
+open-webui ghcr.io/open-webui/open-webui:main Up 5 weeks (healthy)
+rabbitmq rabbitmq:3.7-management Up 5 weeks (healthy)
+rabbitmq-domain-b rabbitmq:3.7-management Up 5 weeks (healthy)
+rabbitmq-domain-c rabbitmq:3.7-management Up 5 weeks (healthy)
+research-experiment-runner research-platform-experiment-runner Up 5 weeks
+research-ollama ollama/ollama:latest Up 5 weeks (healthy)
+research-postgres 75f5a96988cd Up 5 weeks (healthy)

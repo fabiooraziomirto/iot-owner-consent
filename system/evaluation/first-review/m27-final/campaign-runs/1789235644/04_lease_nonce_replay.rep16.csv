@@ -1,0 +1,2 @@
+scenario,variant,esito_atteso,esito_osservato,dettaglio,timestamp_utc
+"04_lease_nonce_replay","-","rigetto on-chain (usedLeaseNonce)","pass","{""outcome"":""rejected"",""reason"":""execution reverted: \""Nonce already used\""""}","2026-09-12T19:14:18Z"

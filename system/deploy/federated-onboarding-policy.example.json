@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "federatedOnboardingPolicies": [
+    {
+      "policyId": "allow-domain-a-demo-fleet",
+      "remoteDomainId": "0x0000000000000000000000000000000000000000",
+      "stackId": "demo-device-fleet-a",
+      "deviceIdPrefixes": ["device-a-"],
+      "boardIds": ["device-a-01"],
+      "pluginName": "federated_onboarding",
+      "pluginParameters": {
+        "device_id": "device-a-01",
+        "rpc_url": "http://consumer-rpc:8545",
+        "onboarding_trust_address": "0x0000000000000000000000000000000000000000"
+      },
+      "enabled": false
+    }
+  ]
+}

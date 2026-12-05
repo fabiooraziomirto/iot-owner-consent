@@ -1,0 +1,41 @@
+# Owner-controlled board signing agent (second review, point 5). Install: see README.md in this directory.
+# The agent runs as its own system user; Lightning-Rod (user "iotronic" here) reaches it only through the socket.
+[Unit]
+Description=S4T owner-controlled board signing agent
+After=local-fs.target
+
+[Service]
+Type=simple
+User=s4t-agent
+Group=s4t-agent
+# member of the clients group only to hand the socket to it (chown); the key stays 0600 in a 0700 directory
+SupplementaryGroups=s4t-agent-clients
+UMask=0077
+StateDirectory=s4t-board-agent
+StateDirectoryMode=0700
+RuntimeDirectory=s4t-board-agent
+RuntimeDirectoryMode=0755
+EnvironmentFile=/etc/s4t-board-agent/owner.env
+ExecStart=/usr/bin/python3 /opt/s4t-board-agent/agent.py --state /var/lib/s4t-board-agent --owner ${S4T_BOARD_OWNER} --socket /run/s4t-board-agent/agent.sock --socket-group s4t-agent-clients
+Restart=on-failure
+# the agent needs no network and no privileges: only its state directory and its Unix socket
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_UNIX
+IPAddressDeny=any
+PrivateNetwork=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ReadWritePaths=/var/lib/s4t-board-agent
+LockPersonality=yes
+RestrictSUIDSGID=yes
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

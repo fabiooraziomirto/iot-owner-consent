@@ -1,0 +1,16 @@
+{
+  "scenario": "M38-C",
+  "repetition": 1,
+  "runId": "20261115T165628Z-2398637",
+  "sourceCommit": "dfe03db",
+  "outcome": "pass",
+  "errorCategory": "none",
+  "attempts": 2,
+  "outboxSizeFinal": 0,
+  "tsStartMs": 1794761818152,
+  "tsEndMs": 1794761829716,
+  "durationMs": 11564,
+  "localMatchedAfterWithdrawal": false,
+  "remoteDuringOutage": true,
+  "remoteAfterRestart": false
+}

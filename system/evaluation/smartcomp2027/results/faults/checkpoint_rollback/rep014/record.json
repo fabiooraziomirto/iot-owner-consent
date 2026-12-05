@@ -1,0 +1,1 @@
+{"kind": "checkpoint_rollback", "rep": 14, "status": "ok", "converged": true, "converge_s": 2.3530828952789307, "replayed_terminal": 51, "state_unchanged_after_replay": true, "relay_events": {"imported": 51, "terminal": 51}, "orphans_after": 0}

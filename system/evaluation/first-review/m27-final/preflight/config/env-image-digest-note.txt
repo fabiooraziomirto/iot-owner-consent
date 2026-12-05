@@ -1,0 +1,1 @@
+Note: images built locally (not pulled from a registry) show <none> under DIGEST in docker-images.tsv above -- this is expected, not a missing-data bug. Use the image ID (also captured there) plus this run's git-head.txt as the content identity instead.

@@ -1,0 +1,2 @@
+harness v1-session gap 5.96 n 120 failed 91 counted_retries 0
+harness v2-session gap 5.96 n 120 failed 0 counted_retries 103

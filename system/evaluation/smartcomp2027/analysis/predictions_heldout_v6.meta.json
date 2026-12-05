@@ -1,0 +1,20 @@
+{
+ "what": "a-priori held-out predictions (v6), written before the held-out runs",
+ "calibration": {
+  "ts": 0.01876801127545973,
+  "e": 0.01582920223123884,
+  "e_fit": 0.01582920223123884,
+  "n": 40
+ },
+ "model_sha256": "254ee3ef5de96fa61a94fd86958e1096378eef8e346c151a3673fc2f3d61ccbf",
+ "script_sha256": "df146dc8fe3b993ca709b17ea0a3c79f407d4cab4d4a37cb2ad34f1ff61a4074",
+ "send_time_samples": {
+  "10.0": 240,
+  "1.0": 240
+ },
+ "monte_carlo": {
+  "n": 4000,
+  "reps_per_cell": 10,
+  "seed": 20261121
+ }
+}
